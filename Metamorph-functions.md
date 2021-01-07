@@ -7,6 +7,21 @@ For more information, see also:
 * [All functions](https://github.com/metafacture/metafacture-core/blob/master/metamorph/src/main/resources/morph-functions.properties)
 * [Metamorph schema](https://github.com/metafacture/metafacture-core/blob/master/metamorph/src/main/resources/schemata/metamorph.xsd)
 
+#    blacklist
+Filtering based on a blacklist. See also [[Data Lookup]].
+```xml
+in:      ("a","rabbit")("b","turtle")("c","hamster")  ...
+<blacklist>
+<entry  name="hamster"/>
+<entry  name="rabbit"/>
+</blacklist>
+out:   ("b","turtle")  ...
+```
+fix:
+
+_needs to be added later_
+
+
 # compose
 Wraps the value in a prefix and postfix.
 ```xml
@@ -20,6 +35,7 @@ in:      ("a","b")("c","d")  ...
 compose(prefix: 'Hello' postfix: '!')
 out:   ("a","Hello  b!")("c","Hello  d!")  ...
 ```
+
 
 #    constant
 Replaces the value with a constant string.
@@ -35,6 +51,23 @@ constant('V')
 out:   ("a","V")("c","V")  ...
 ```
 
+
+#    contains
+Filtering based on containing.
+```xml
+in:      ("a","hamster in the house")("b","turtle in the house")  ...
+<contains  string="hamster"/>
+out:   ("a","hamster in the house")  ...
+```
+
+fix: 
+```
+in:      ("a","hamster in the house")("b","turtle in the house")  ...
+contains(string: 'hamster')
+out:   ("a","hamster in the house")  ...
+```
+
+
 #    count
 Counts occurrences.
 ```xml
@@ -45,6 +78,109 @@ out:   ("a","1")("c","2")  ...
 fix:
 
 _needs to be added later_
+
+
+#    equals
+Filtering based on equality.
+```xml
+in:      ("a","hamster")("b","turtle")  ...
+<equals  string="hamster"/>
+out:   ("a","hamster")  ...
+```
+fix: 
+```
+in:      ("a","hamster")("b","turtle")  ...
+equals(string: 'hamster')
+out:   ("a","hamster")  ...
+```
+
+
+#    htmlanchor
+create an HTML anchor tag.
+
+
+#    isbn
+ISBN cleaning, checkdigit verification and transformation between ISBN 10 and ISBN 13.
+
+
+#   lookup
+Lookup and replace based on a data table. See also [[Data Lookup]].
+```xml
+in:      ("a","en")("b","es")("c","xy")  ...
+<lookup>
+<entry  name="en"  value="english"/>
+<entry  name="es"  value="spanish"/>
+</lookup>
+out:   ("a","english")("c","spanish")  ...
+```
+Fix:
+no specific entry :
+```
+in:      ("a","en")("b","es")("c","xy")  ...
+lookup(in: '[source of mapping list].tsv')
+out:   ("a","english")("c","spanish")  ...
+```
+
+
+#    normalize-utf8
+UTF-8 normalization. Brings Umlauts into canonical form.
+
+
+#    not-contains
+Filtering based on not containing.
+```xml
+in:      ("a","hamster in the house")("b","turtle in the house")  ...
+<not-contains  string="hamster"/>
+out:   ("b","turtle in the house")  ...
+```
+fix: 
+```
+in:      ("a","hamster in the house")("b","turtle in the house")  ...
+not_contains(string: 'hamster')
+out:   ("b","turtle in the house")  ...
+```
+
+
+#    not-equals
+Filtering based on inequality.
+```xml
+in:      ("a","hamster")("b","turtle")  ...
+<not-equals  string="hamster"/>
+out:   ("b","turtle")  ...
+```
+fix: 
+```
+in:      ("a","hamster")("b","turtle")  ...
+not_equals(string: 'hamster')
+out:   ("b","turtle")  ...
+```
+
+
+#    occurrence
+filtering based on occurrence.
+```xml
+in:      ("a","hamster")("b","turtle")("c","butterfly")  ...
+< occurrence  only="2"/>
+out:   ("b","turtle")  ...
+```
+fix: 
+```
+in:      ("a","hamster")("b","turtle")("c","butterfly")  ...
+occurrence(only: '2')
+out:   ("b","turtle")  ...
+```
+```xml
+in:      ("a","hamster")("b","turtle")("c","butterfly")  ...
+< occurrence  only="moreThan  2"/>
+out:   ("c","butterfly")  ...
+```
+fix: 
+```
+in:      ("a","hamster")("b","turtle")("c","butterfly")  ...
+occurrence(only: 'moreThan  2')
+out:   ("c","butterfly")  ...
+```
+
 
 #    regexp
 Regexp matching. Returns first occurrence of a pattern. The pattern is a Java regex Pattern
@@ -75,6 +211,8 @@ in:      ("a","from  1789  to  1900")  ...
 regexp(match:'(\d\d\d\d)  to  (\d\d\d\d)', format: '${1}-${2}')
 out:   ("b","1789-1900")  ..
 ```
+
+
 #    replace
 Replaces a pattern with a string. The pattern is a Java regex Pattern (see http://docs.
 oracle.com/javase/6/docs/api/java/util/regex/Pattern.html).
@@ -90,6 +228,12 @@ in:      ("a","abcde")("c","efg")  ...
 replace_all(pattern: '[ace]',  with: 'X')
 out:   ("a","XbXdX")("c","Xfg")  ...
 ```
+
+
+#    script and java
+processing the value with a JavaScript function or a Java class. See [[Integration of Java and JavaScript]].
+
+
 #    setreplace
 Replaces multiple strings.  The mapping from string to replacement is defined in a map,
 just as done in the lookup function. See also [[Data Lookup]].
@@ -105,139 +249,6 @@ fix:
 
 _needs to be added later_
 
-#    substring
-Extraction of a substring.
-```xml
-in:      ("a","012345")  ...
-<substring  start="3"  end="5"/>
-out:   ("a","34")  ...
-```
-fix: 
-```
-in:      ("a","012345")  ...
-substring(start: '3',  end: '5')
-out:   ("a","34")  ...
-```
-
-
-#   lookup
-Lookup and replace based on a data table. See also [[Data Lookup]].
-```xml
-in:      ("a","en")("b","es")("c","xy")  ...
-<lookup>
-<entry  name="en"  value="english"/>
-<entry  name="es"  value="spanish"/>
-</lookup>
-out:   ("a","english")("c","spanish")  ...
-```
-Fix:
-no specific entry :
-```
-in:      ("a","en")("b","es")("c","xy")  ...
-lookup(in: '[source of mapping list].tsv')
-out:   ("a","english")("c","spanish")  ...
-```
-
-#    whitelist
-Filtering based on a whitelist. See also [[Data Lookup]]
-```xml
-in:      ("a","rabbit")("b","turtle")("c","hamster")  ...
-<whitelist>
-<entry  name="hamster"/>
-<entry  name="rabbit"/>
-</whitelist>
-out:   ("a","rabbit")("c","hamster")  ...
-```
-fix:
-
-_needs to be added later_
-
-#    blacklist
-Filtering based on a blacklist. See also [[Data Lookup]].
-```xml
-in:      ("a","rabbit")("b","turtle")("c","hamster")  ...
-<blacklist>
-<entry  name="hamster"/>
-<entry  name="rabbit"/>
-</blacklist>
-out:   ("b","turtle")  ...
-```
-fix:
-
-_needs to be added later_
-
-#    isbn
-ISBN cleaning, checkdigit verification and transformation between ISBN 10 and ISBN 13.
-
-#    equals
-Filtering based on equality.
-```xml
-in:      ("a","hamster")("b","turtle")  ...
-<equals  string="hamster"/>
-out:   ("a","hamster")  ...
-```
-fix: 
-```
-in:      ("a","hamster")("b","turtle")  ...
-equals(string: 'hamster')
-out:   ("a","hamster")  ...
-```
-#    not-equals
-Filtering based on inequality.
-```xml
-in:      ("a","hamster")("b","turtle")  ...
-<not-equals  string="hamster"/>
-out:   ("b","turtle")  ...
-```
-fix: 
-```
-in:      ("a","hamster")("b","turtle")  ...
-not_equals(string: 'hamster')
-out:   ("b","turtle")  ...
-```
-#    contains
-Filtering based on containing.
-```xml
-in:      ("a","hamster in the house")("b","turtle in the house")  ...
-<contains  string="hamster"/>
-out:   ("a","hamster in the house")  ...
-```
-
-fix: 
-```
-in:      ("a","hamster in the house")("b","turtle in the house")  ...
-contains(string: 'hamster')
-out:   ("a","hamster in the house")  ...
-```
-#    not-contains
-Filtering based on not containing.
-```xml
-in:      ("a","hamster in the house")("b","turtle in the house")  ...
-<not-contains  string="hamster"/>
-out:   ("b","turtle in the house")  ...
-```
-fix: 
-```
-in:      ("a","hamster in the house")("b","turtle in the house")  ...
-not_contains(string: 'hamster')
-out:   ("b","turtle in the house")  ...
-```
-#    htmlanchor
-create an HTML anchor tag.
-
-#    trim
-Trim the value.
-```xml
-in:      ("a","  hamster  ")("b","turtle  ")  ...
-<trim  string="hamster"/>
-out:   ("a","hamster")("b","turtle")  ...
-```
-fix: 
-```
-in:      ("a","  hamster  ")("b","turtle  ")  ...
-trim()
-out:   ("a","hamster")("b","turtle")  ...
-```
 
 #    split
 splitting based on a regexp.
@@ -254,8 +265,21 @@ split(delimiter: ',')
 out:   ("data","Oahu")("data","Hawaii")("data","Maui")  ...
 ```
 
-#    script and java
-processing the value with a JavaScript function or a Java class. See [[Integration of Java and JavaScript]].
+
+#    substring
+Extraction of a substring.
+```xml
+in:      ("a","012345")  ...
+<substring  start="3"  end="5"/>
+out:   ("a","34")  ...
+```
+fix: 
+```
+in:      ("a","012345")  ...
+substring(start: '3',  end: '5')
+out:   ("a","34")  ...
+```
+
 
 # switch-name-value
 Exchanges name and value.
@@ -280,29 +304,31 @@ fix:
 
 _needs to be added later_
 
-#    normalize-utf8
-UTF-8 normalization. Brings Umlauts into canonical form.
-#    occurrence
-filtering based on occurrence.
+
+#    trim
+Trim the value.
 ```xml
-in:      ("a","hamster")("b","turtle")("c","butterfly")  ...
-< occurrence  only="2"/>
-out:   ("b","turtle")  ...
+in:      ("a","  hamster  ")("b","turtle  ")  ...
+<trim  string="hamster"/>
+out:   ("a","hamster")("b","turtle")  ...
 ```
 fix: 
 ```
-in:      ("a","hamster")("b","turtle")("c","butterfly")  ...
-occurrence(only: '2')
-out:   ("b","turtle")  ...
+in:      ("a","  hamster  ")("b","turtle  ")  ...
+trim()
+out:   ("a","hamster")("b","turtle")  ...
 ```
+
+#    whitelist
+Filtering based on a whitelist. See also [[Data Lookup]]
 ```xml
-in:      ("a","hamster")("b","turtle")("c","butterfly")  ...
-< occurrence  only="moreThan  2"/>
-out:   ("c","butterfly")  ...
+in:      ("a","rabbit")("b","turtle")("c","hamster")  ...
+<whitelist>
+<entry  name="hamster"/>
+<entry  name="rabbit"/>
+</whitelist>
+out:   ("a","rabbit")("c","hamster")  ...
 ```
-fix: 
-```
-in:      ("a","hamster")("b","turtle")("c","butterfly")  ...
-occurrence(only: 'moreThan  2')
-out:   ("c","butterfly")  ...
-```
+fix:
+
+_needs to be added later_
