@@ -9,7 +9,6 @@ If you are a developer on the command line, create a distribution of your branch
 $ ./gradlew installDist
 ```
 
-You might also want to take a look at the Metafacture-IDE project: [[https://github.com/culturegraph/metafacture-ide]].
 
 # Running Flux
 There are 3 ways to run a flux:
@@ -49,6 +48,8 @@ write("stdout");
 ```
 In the first section variables are declared, in the second, we define the flow.
 Linebreaks are optional. Semicolons `;` mark the end of a variable assignment or flow definition. 
+
+[List of available FLUX commands.](https://github.com/metafacture/metafacture-documentation/blob/master/flux-commands.md)
 
 ## Variables
 Variables are always Strings and can be concatenated with the `+` operator. Escape sequences follow the Java String conventions: `\n`=line break, `\t`=tab, `\\`=\, `\u0024`=unicode character, etc.
