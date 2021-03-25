@@ -1,5 +1,5 @@
 In the case that an output depends on the values from more then one literal, we need to collect literals.
-Collectors are defined under the <rules> tag, just as <data> tags. <data> tags are be put inside the respective collectors to indicate which literals are to be collected. The following paragraphs briefly introduce the different collectors available. Note that all types of collectors except <entity> can be nested. To all types of collectors post-processing steps can be added by using the `<postprocess>` tag.
+Collectors are defined under the <rules> tag, just as <data> tags. <data> tags are be put inside the respective collectors to indicate which literals are to be collected. The following paragraphs briefly introduce the different collectors available. Note that all types of collectors except `<entity>` can be nested. To all types of collectors post-processing steps can be added by using the `<postprocess>` tag.
 
 For more information, see:
 * [[Metamorph Cookbook]]
