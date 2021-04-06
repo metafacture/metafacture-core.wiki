@@ -27,9 +27,15 @@ There are several important points to note: By default <combine> waits until at 
 
 The standard behavior of `<combine>` can be controlled with several arguments: 
 ## flushWith
-`flushWith= "name"` (fix: `flushWith: 'name'` ) generates output on the occurrence of any literal or entity with _name_. Variables in the output pattern which are not yet bound to a value, are replaced with the empty string. Use `flushWith="record"` to set the record end as output trigger. 
+`flushWith= "name"` (fix: `flushWith: 'name'` ) generates output on the occurrence of any literal or entity with _name_. Variables in the output pattern which are not yet bound to a value, are replaced with the empty string. Use `flushWith="record"` to set the record end as output trigger. If flushWith has a certain entity as parameter it outputs at the end of the entity after all literals and entities that it contains.
+
+Fix does not support flushWith yet.
+
+
 ## reset
-`reset="false"` (fix: `reset: 'false'`) disables the reset after output. 
+`reset="false"` (fix: `reset: 'false'`) disables the reset after output.
+FIX does not support reset yet.
+
 ## sameEntity
 `sameEntity="true"` (fix: `sameEntity: 'true'`) will reset the `<combine> `after each entity end and thus enforce combinations stemming from the same entities only. Note that the implementation only executes a reset if actually needed. Using `sameEntity="true"` has thus no negative impact on performance.
  
