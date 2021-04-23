@@ -49,8 +49,25 @@ The following commands trigger a release build.
     ```
 
 ## Sonatype -> Maven Central
-Our build configuration for Travis CI recognises annotated tags and automatically performs a release build and publishes it to sonatype, where it is published to Maven Central. See also the varies travis variables used for this workflow: the `KEY*` for getting the key and signing the releases which are build by travis via maven and then pushed to [nexus at sonatype](https://oss.sonatype.org/) by using the `ORG_GRADLE_PROJECT_*` 
+Upload archives to sonatype (where they can be released to Maven Central) 
+ 1. Make sure to have a clean directory (otherwise only a SNAPSHOT will be build):
+    ```
+    git status
+    ```
+ 1. You need a `gradle.properties` in the root directory that looks like this:
 
+signing.gnupg.executable=gpg  
+signing.gnupg.useLegacyGpg=true  
+signing.gnupg.homeDir=$e.g."~/.gnupg"  
+signing.gnupg.keyName=$yourKeyName  
+signing.gnupg.passphrase=$keysPassphrase  
+releaseRepositoryUrl=https://oss.sonatype.org/service/local/staging/deploy/maven2/  
+releaseRepositoryUser=$yourSonatypeUsername  
+releaseRepositoryPassword=$yourSonatypePassword  
 
-
+ 1. Let the release be build, signed and uploaded:
+    ```
+    ./gradlew uploadArchives
+    ```
+ 1. Finally, go to oss.sonatype.org , check the `Staging Repositories` when it's finished, and release it by clicking `close`
 
