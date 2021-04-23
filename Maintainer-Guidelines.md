@@ -55,15 +55,16 @@ Upload archives to sonatype (where they can be released to Maven Central)
     git status
     ```
  1. You need a `gradle.properties` in the root directory that looks like this:
-
-signing.gnupg.executable=gpg  
-signing.gnupg.useLegacyGpg=true  
-signing.gnupg.homeDir=$e.g."~/.gnupg"  
-signing.gnupg.keyName=$yourKeyName  
-signing.gnupg.passphrase=$keysPassphrase  
-releaseRepositoryUrl=https://oss.sonatype.org/service/local/staging/deploy/maven2/  
-releaseRepositoryUser=$yourSonatypeUsername  
-releaseRepositoryPassword=$yourSonatypePassword  
+    ```
+    signing.gnupg.executable=gpg  
+    signing.gnupg.useLegacyGpg=true  
+    signing.gnupg.homeDir=$e.g."~/.gnupg"  
+    signing.gnupg.keyName=$yourKeyName  
+    signing.gnupg.passphrase=$keysPassphrase  
+    releaseRepositoryUrl=https://oss.sonatype.org/service/local/staging/deploy/maven2/  
+    releaseRepositoryUser=$yourSonatypeUsername  
+    releaseRepositoryPassword=$yourSonatypePassword 
+    ``` 
 
  1. Let the release be build, signed and uploaded:
     ```
