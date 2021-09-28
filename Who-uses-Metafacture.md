@@ -1,6 +1,7 @@
 * [Culturegraph](http://hub.culturegraph.org/)
 * [DNB Linked Data Service](https://www.dnb.de/EN/Professionell/Metadatendienste/Datenbezug/LDS/lds.html)
 * [IN2N](http://in2n.de/): Integration of authority data from Deutsche Nationalbibliothek and Deutsches Filminstitut
+* [UB Dortmund](https://www.ub.tu-dortmund.de/), siehe [https://doi.org/10.1515/abitech-2020-2026](https://doi.org/10.1515/abitech-2020-2026)
 * [limetrans](https://github.com/hbz/limetrans) - [hbz](http://www.hbz-nrw.de/)'s Library Metadata Transformation
 * [lobid](http://lobid.org) - [hbz](http://www.hbz-nrw.de/)'s LOD service
 * Magnus Pfeffer (Stuttgart Media University) (https://github.com/mapfde)
