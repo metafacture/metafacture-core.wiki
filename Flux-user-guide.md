@@ -1,14 +1,14 @@
 This document provides a quick introduction to Metafacture Flux, a domain specific language to build data flows for metadata processing.
+The Flux is used to build workflows without the need of writing java code.
 
 # Installing Flux
 
-There are two options: either you check out the source code in your favorite IDE, or you unzip a distribution of Metafacture into a directory of your choice. A distribution can be downloaded here: https://github.com/metafacture/metafacture-core/releases
+Either use a prebuild distribution by unziping Metafacture (distributions can be downloaded here: https://github.com/metafacture/metafacture-core/releases).
 
-If you are a developer on the command line, create a distribution of your branch:
+Or check out the repo to build a certain branch and roll your own local distribution like this:
 ```bash
-$ ./gradlew installDist
+$ cd metafacture-core; ./gradlew installDist
 ```
-
 
 # Running Flux
 There are 3 ways to run a flux:
