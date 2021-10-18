@@ -1,5 +1,5 @@
 This document provides a quick introduction to Metafacture Flux, a domain specific language to build data flows for metadata processing.
-The Flux is used to build workflows without the need of writing java code.
+The Flux makes use of Metafacture as a stand-alone application - so you build workflows without the need of writing java code.
 
 # Installing Flux
 
