@@ -76,7 +76,7 @@ To some commands, the entire environment can be given as argument. This is done 
 Note that unlike shell pipes, the data flowing between Flux commands is _typed_. This means that only commands with matching signatures can be combined. To lookup the signatures, execute Flux without arguments. It will list all available commands, including signatures.
 
 ## Getting Help and Inspiration
-1. If executed without arguments, Flux will display a short help text along with a list of all registered commands. This list of flux-commands is also provided [here](https://github.com/metafacture/metafacture-documentation/blob/master/flux-commands.md).
+1. If executed without arguments, Flux will display a short help text along with a list of all registered commands. This is the list of FLUX commands mentioned already above.
 2. There are several example flux files along with sample data in the folder `examples/`: https://github.com/metafacture/metafacture-core/tree/master/metafacture-runner/src/main/dist/examples
 
 # Adding new Commands
