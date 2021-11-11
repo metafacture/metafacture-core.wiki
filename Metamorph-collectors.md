@@ -21,7 +21,7 @@ There are several important points to note: By default <combine> waits until at 
 
 The standard behavior of `<combine>` can be controlled with several arguments: 
 ## flushWith
-`flushWith= "name"` (fix: `flushWith: 'name'` ) generates output on the occurrence of any literal or entity with _name_. Variables in the output pattern which are not yet bound to a value, are replaced with the empty string. Use `flushWith="record"` to set the record end as output trigger. If flushWith has a certain entity as parameter it outputs at the end of the entity after all literals and entities that it contains.
+`flushWith= "name"` generates output on the occurrence of any literal or entity with _name_. Variables in the output pattern which are not yet bound to a value, are replaced with the empty string. Use `flushWith="record"` to set the record end as output trigger. If flushWith has a certain entity as parameter it outputs at the end of the entity after all literals and entities that it contains.
 
 
 
