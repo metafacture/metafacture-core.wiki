@@ -17,10 +17,6 @@ in:      ("a","rabbit")("b","turtle")("c","hamster")  ...
 </blacklist>
 out:   ("b","turtle")  ...
 ```
-fix:
-
-_needs to be added later_
-
 
 # compose
 Wraps the value in a prefix and postfix.
@@ -29,25 +25,12 @@ in:      ("a","b")("c","d")  ...
 <compose  prefix="Hello,  "  postfix="!"/>
 out:   ("a","Hello  b!")("c","Hello  d!")  ...
 ```
-fix: 
-```
-in:      ("a","b")("c","d")  ...
-compose(prefix: 'Hello' postfix: '!')
-out:   ("a","Hello  b!")("c","Hello  d!")  ...
-```
-
 
 #    constant
 Replaces the value with a constant string.
 ```xml
 in:      ("a","b")("c","d")  ...
 <constant  value="V"/>
-out:   ("a","V")("c","V")  ...
-```
-fix: 
-```
-in:      ("a","b")("c","d")  ...
-constant('V')
 out:   ("a","V")("c","V")  ...
 ```
 
@@ -60,12 +43,6 @@ in:      ("a","hamster in the house")("b","turtle in the house")  ...
 out:   ("a","hamster in the house")  ...
 ```
 
-fix: 
-```
-in:      ("a","hamster in the house")("b","turtle in the house")  ...
-contains(string: 'hamster')
-out:   ("a","hamster in the house")  ...
-```
 
 
 #    count
@@ -75,22 +52,12 @@ in:      ("a","b")("c","d")  ...
 <count/>
 out:   ("a","1")("c","2")  ...
 ```
-fix:
-
-_needs to be added later_
-
 
 #    equals
 Filtering based on equality.
 ```xml
 in:      ("a","hamster")("b","turtle")  ...
 <equals  string="hamster"/>
-out:   ("a","hamster")  ...
-```
-fix: 
-```
-in:      ("a","hamster")("b","turtle")  ...
-equals(string: 'hamster')
 out:   ("a","hamster")  ...
 ```
 
@@ -113,13 +80,6 @@ in:      ("a","en")("b","es")("c","xy")  ...
 </lookup>
 out:   ("a","english")("c","spanish")  ...
 ```
-Fix:
-no specific entry :
-```
-in:      ("a","en")("b","es")("c","xy")  ...
-lookup(in: '[source of mapping list].tsv')
-out:   ("a","english")("c","spanish")  ...
-```
 
 
 #    normalize-utf8
@@ -133,12 +93,6 @@ in:      ("a","hamster in the house")("b","turtle in the house")  ...
 <not-contains  string="hamster"/>
 out:   ("b","turtle in the house")  ...
 ```
-fix: 
-```
-in:      ("a","hamster in the house")("b","turtle in the house")  ...
-not_contains(string: 'hamster')
-out:   ("b","turtle in the house")  ...
-```
 
 
 #    not-equals
@@ -146,12 +100,6 @@ Filtering based on inequality.
 ```xml
 in:      ("a","hamster")("b","turtle")  ...
 <not-equals  string="hamster"/>
-out:   ("b","turtle")  ...
-```
-fix: 
-```
-in:      ("a","hamster")("b","turtle")  ...
-not_equals(string: 'hamster')
 out:   ("b","turtle")  ...
 ```
 
@@ -163,21 +111,10 @@ in:      ("a","hamster")("b","turtle")("c","butterfly")  ...
 < occurrence  only="2"/>
 out:   ("b","turtle")  ...
 ```
-fix: 
-```
-in:      ("a","hamster")("b","turtle")("c","butterfly")  ...
-occurrence(only: '2')
-out:   ("b","turtle")  ...
-```
+
 ```xml
 in:      ("a","hamster")("b","turtle")("c","butterfly")  ...
 < occurrence  only="moreThan  2"/>
-out:   ("c","butterfly")  ...
-```
-fix: 
-```
-in:      ("a","hamster")("b","turtle")("c","butterfly")  ...
-occurrence(only: 'moreThan  2')
 out:   ("c","butterfly")  ...
 ```
 
@@ -192,24 +129,12 @@ in:      ("a","baum")("b","pflaume")("d","apfel")  ...
 out:   ("a","baum")("b","pflaume")  ...
 ```
 
-fix: 
-```
-in:      ("a","baum")("b","pflaume")("d","apfel")  ...
-regexp(match:'a.m')
-out:   ("a","baum")("b","pflaume")  ...
-```
 The optional format argument is used to address match groups.
 
 ```xml
 in:      ("a","from  1789  to  1900")  ...
 <regexp  match="(\d\d\d\d)  to  (\d\d\d\d)"  format="${1}-${2}"/>
 out:   ("b","1789-1900")  ...
-```
-fix: 
-```
-in:      ("a","from  1789  to  1900")  ...
-regexp(match:'(\d\d\d\d)  to  (\d\d\d\d)', format: '${1}-${2}')
-out:   ("b","1789-1900")  ..
 ```
 
 
@@ -220,12 +145,6 @@ oracle.com/javase/6/docs/api/java/util/regex/Pattern.html).
 ```xml
 in:      ("a","abcde")("c","efg")  ...
 <replace  pattern="[ace]"  with="X"/>
-out:   ("a","XbXdX")("c","Xfg")  ...
-```
-fix: 
-```
-in:      ("a","abcde")("c","efg")  ...
-replace_all(pattern: '[ace]',  with: 'X')
 out:   ("a","XbXdX")("c","Xfg")  ...
 ```
 
@@ -245,10 +164,6 @@ in:      ("a","written  in  $en")("c","$es-speaking")  ...
 </setreplace>
 out:   ("a","written  in  english")("c","spanish-speaking")  ...
 ```
-fix:
-
-_needs to be added later_
-
 
 #    split
 splitting based on a regexp.
@@ -258,12 +173,6 @@ in:      ("data","Oahu,Hawaii,Maui")  ...
 <split delimiter=","/>
 out:   ("data","Oahu")("data","Hawaii")("data","Maui")  ...
 ```
-fix: 
-```
-in:      ("data","Oahu,Hawaii,Maui")  ...
-split(delimiter: ',')
-out:   ("data","Oahu")("data","Hawaii")("data","Maui")  ...
-```
 
 
 #    substring
@@ -271,12 +180,6 @@ Extraction of a substring.
 ```xml
 in:      ("a","012345")  ...
 <substring  start="3"  end="5"/>
-out:   ("a","34")  ...
-```
-fix: 
-```
-in:      ("a","012345")  ...
-substring(start: '3',  end: '5')
 out:   ("a","34")  ...
 ```
 
@@ -289,9 +192,7 @@ in:      ("hamster","Rodriguez")("cat","Felix")  ...
 <switch-name-value/>
 out:   ("Rodriguez","hamster")("Felix","cat")  ...
 ```
-fix:
 
-_needs to be added later_
 
 If you wish to set the name of the resulting named values, use the following code:
 ```xml
@@ -300,9 +201,6 @@ in:      ("hamster","Rodriguez")("cat","Felix")  ...
 <switch-name-value/>
 out:   ("animal","hamster")("animal","cat")  ...
 ```
-fix:
-
-_needs to be added later_
 
 
 #    trim
@@ -310,12 +208,6 @@ Trim the value.
 ```xml
 in:      ("a","  hamster  ")("b","turtle  ")  ...
 <trim  string="hamster"/>
-out:   ("a","hamster")("b","turtle")  ...
-```
-fix: 
-```
-in:      ("a","  hamster  ")("b","turtle  ")  ...
-trim()
 out:   ("a","hamster")("b","turtle")  ...
 ```
 
@@ -329,6 +221,3 @@ in:      ("a","rabbit")("b","turtle")("c","hamster")  ...
 </whitelist>
 out:   ("a","rabbit")("c","hamster")  ...
 ```
-fix:
-
-_needs to be added later_
