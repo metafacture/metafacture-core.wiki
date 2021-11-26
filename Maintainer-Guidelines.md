@@ -66,9 +66,15 @@ Upload archives to sonatype (where they can be released to Maven Central)
     releaseRepositoryPassword=$yourSonatypePassword 
     ``` 
 
+ 1. Create a release branch
+    ```
+    git co -b releases/metafacture-core
+    ```
+
  1. Let the release be build, signed and uploaded:
     ```
-    ./gradlew uploadArchives
+    ./gradlew clean; ./gradlew install; ./gradlew uploadArchives
     ```
- 1. Finally, go to oss.sonatype.org , check the `Staging Repositories` when it's finished, and release it by clicking `close`
+
+ 1. Finally, go to oss.sonatype.org , check the `Staging Repositories` when it's finished, click on `Close` and if everything is good on `Release`.
 
