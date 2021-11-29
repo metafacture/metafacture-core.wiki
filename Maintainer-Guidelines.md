@@ -26,6 +26,7 @@ Merge pull-request #PULLREQUEST-ID from cboehme/fix-xy
 The code is quality-checked by sonarqube. The [result is uploaded to sonarcloud.io](https://sonarcloud.io/dashboard?id=org.metafacture%3Ametafacture-core). For identifying the travis variable `SONARCLOUD_TOKEN` is used.
 
 # Making a release
+*Release candidates should be tested by different people before releasing!*
 
 It's good habit to use semantic versioning in release numbers `A`.`B`.`C`, i.e. increase `A` when it's a major release breaking backward compatibility; increase `B` when it got new features; increase `C` indicating bug-fixes.
 
