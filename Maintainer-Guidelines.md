@@ -98,6 +98,10 @@ The following commands prepare your release candidate:
           maven { url 'https://oss.sonatype.org/content/repositories/snapshots' }
       }
       ```
+      For Leiningen, add this to your project.clj:
+      ```clojure
+      :repositories [["snapshots" "https://oss.sonatype.org/content/repositories/snapshots"]]
+      ```
 ## Making a release
 It's going from your local git repo to Sonatype to Maven Central. Each station requires some manual actions so you can double check that everything is ok.
 
