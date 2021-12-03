@@ -77,23 +77,29 @@ The following commands prepare your release candidate:
      ./gradlew clean; ./gradlew install; ./gradlew uploadArchives
      ```
   1. Go to [sonatype's snapshot repository](https://oss.sonatype.org/index.html#nexus-search;gav~org.metafacture) and type in the correct `Version` to see if it is already available there (can take some minutes). [Example for `feature-5.3.1-rc1-SNAPSHOT`](https://oss.sonatype.org/index.html#nexus-search;gav~org.metafacture~~feature-5.3.1-rc1-SNAPSHOT~~).
-  1. Now the release candidate is available to be consumed. Configure your building system properly, e.g. for maven update your `pom.xml`:
-  ```
-  <repositories>
-      <repository>
-          <id>oss.sonatype.org-snapshot</id>
-          <url>https://oss.sonatype.org/content/repositories/snapshots</url>
-          <releases>
-               <enabled>false</enabled>
-          </releases>
-          <snapshots>
-              <enabled>true</enabled>
-          </snapshots>
-      </repository>
-  </repositories>
-```
+  1. Now the release candidate is available to be consumed. Configure your build system properly, e.g. for Maven update your `pom.xml`:
+      ```xml
+      <repositories>
+          <repository>
+              <id>oss.sonatype.org-snapshot</id>
+              <url>https://oss.sonatype.org/content/repositories/snapshots</url>
+              <releases>
+                   <enabled>false</enabled>
+              </releases>
+              <snapshots>
+                  <enabled>true</enabled>
+              </snapshots>
+          </repository>
+      </repositories>
+      ```
+      For Gradle, add the snapshots repository:
+      ```gradle
+      repositories {
+          maven { url 'https://oss.sonatype.org/content/repositories/snapshots' }
+      }
+      ```
 ## Making a release
-It' going from your local git repo to Sonatype to Maven Central. Each station requires some manual actions so you can double check that everything is ok.
+It's going from your local git repo to Sonatype to Maven Central. Each station requires some manual actions so you can double check that everything is ok.
 
  1. Make sure you have a signed tag locally:
     ```
