@@ -25,16 +25,35 @@ Merge pull-request #PULLREQUEST-ID from cboehme/fix-xy
 
 The code is quality-checked by sonarqube. The [result is uploaded to sonarcloud.io](https://sonarcloud.io/dashboard?id=org.metafacture%3Ametafacture-core). For identifying the travis variable `SONARCLOUD_TOKEN` is used.
 
-# Making a release
+# Releasing
+Releasing involves to first make and test the release candidate before actually make the release. Note that we provide a *github release for manual download* as well as a *release on maven central* to be consumed as a library. 
+
+It's good habit to use semantic versioning in release numbers `A`.`B`.`C`, i.e. increase `A` when it's a major release breaking backward compatibility; increase `B` when it got new features; increase `C` indicating bug-fixes. A suffix like `rcN` (where `N` is a number) indicates a release candidate (`rc`).
+
+To upload to sonatype you need (as well for the release candidate as for the release) a `gradle.properties` in the root directory that looks like this:
+
+```
+signing.gnupg.executable=gpg  
+signing.gnupg.useLegacyGpg=true  
+signing.gnupg.homeDir=$e.g."~/.gnupg"  
+signing.gnupg.keyName=$yourKeyName  
+signing.gnupg.passphrase=$keysPassphrase  
+releaseRepositoryUrl=https://oss.sonatype.org/service/local/staging/deploy/maven2/  
+releaseRepositoryUser=$yourSonatypeUsername  
+releaseRepositoryPassword=$yourSonatypePassword 
+snapshotRepositoryUrl=http://oss.sonatype.org/content/repositories/snapshots
+snapshotRepositoryUser=$yourSonatypeUsername
+snapshotRepositoryPassword=$yourSonatypePassword 
+``` 
+
+## Making a release candidate
 *Release candidates should be tested by different people before releasing!*
 
-It's good habit to use semantic versioning in release numbers `A`.`B`.`C`, i.e. increase `A` when it's a major release breaking backward compatibility; increase `B` when it got new features; increase `C` indicating bug-fixes.
-
-The following commands trigger a release build.
+The following commands prepare your release.
 
  1. Create a signed tag:
     ```
-    git tag -s metafacture-core-A.B.C
+    git tag -s metafacture-core-A.B.C-rcN
     ```
  1. When prompted, add a sensible commit message. For instance, something like:
     ```
@@ -44,38 +63,68 @@ The following commands trigger a release build.
     ```
     ./gradlew assemble
     ```
- 1. Finally, push the new tag to GitHub to trigger the actual release build:
+ 1. Finally, push the new tag to GitHub.:
     ```
-    git push --follow-tags metafacture-core-A.B.C
+    git push --follow-tags metafacture-core-A.B.C-rcN
+    ``` 
+ 1. Now the tag is available at github. You can manually choose to [draft a new release candidate on github]( https://github.com/metafacture/metafacture-core/releases/new).
+ 1. To make `./gradlew` build a SNAPSHOT (which is mandatory for sonatype to provide the rc via their [snapshot repository (directory browsing is forbidden)](https://oss.sonatype.org/content/repositories/snapshots) the tag must be removed locally:
     ```
+    git tag -d metafacture-core-A.B.C-rcN
+    ```
+  1. Now you can build and upload the rc (note that `./gradlew` should inform you to make a "snapshot build"):
+     ```
+     ./gradlew clean; ./gradlew install; ./gradlew uploadArchives
+     ```
+  1. Go to [sonatype's snapshot repository](https://oss.sonatype.org/index.html#nexus-search;gav~org.metafacture) and type in the correct `Version` to see if it is already available there (can take some minutes). [Example for `feature-5.3.1-rc1-SNAPSHOT`](https://oss.sonatype.org/index.html#nexus-search;gav~org.metafacture~~feature-5.3.1-rc1-SNAPSHOT~~).
+  1. Now the release candidate is available to be consumed. Configure your building system properly, e.g. for maven update your `pom.xml`:
+  ```
+  <repositories>
+      <repository>
+          <id>oss.sonatype.org-snapshot</id>
+          <url>https://oss.sonatype.org/content/repositories/snapshots</url>
+          <releases>
+               <enabled>false</enabled>
+          </releases>
+          <snapshots>
+              <enabled>true</enabled>
+          </snapshots>
+      </repository>
+  </repositories>
+```
+## Making a release
+It' going from your local git repo to Sonatype to Maven Central. Each station requires some manual actions so you can double check that everything is ok.
 
-## Sonatype -> Maven Central
-Upload archives to sonatype (where they can be released to Maven Central) 
- 1. Make sure to have a clean directory (otherwise only a SNAPSHOT will be build):
+ 1. Make sure you have a signed tag locally:
+    ```
+    git show metafacture-core-A.B.C 
+    ```
+    If it doesn't exist yet, create it:
+    ```
+    git tag -s metafacture-core-A.B.C-rcN
+    ```
+ 1. Make sure you have that signed tag pushed to github:
+    ```
+    git ls-remote --tags origin
+    ```
+    If it is missing, push it with:
+    ```
+    git push origin  metafacture-core-A.B.C
+    ```
+ 1. Now the tag is available at github. You can manually choose to [draft a new release on github]( https://github.com/metafacture/metafacture-core/releases/new).
+ 1. Make sure to have a *clean* git directory (otherwise only a SNAPSHOT will be build):
     ```
     git status
     ```
- 1. You need a `gradle.properties` in the root directory that looks like this:
-    ```
-    signing.gnupg.executable=gpg  
-    signing.gnupg.useLegacyGpg=true  
-    signing.gnupg.homeDir=$e.g."~/.gnupg"  
-    signing.gnupg.keyName=$yourKeyName  
-    signing.gnupg.passphrase=$keysPassphrase  
-    releaseRepositoryUrl=https://oss.sonatype.org/service/local/staging/deploy/maven2/  
-    releaseRepositoryUser=$yourSonatypeUsername  
-    releaseRepositoryPassword=$yourSonatypePassword 
-    ``` 
-
- 1. Create a release branch
+ 1. Create a release branch (not mandatory as long as you have made the signed tag (`./gradlew` will detect the `releases` branch or detet the SCM tag and build a release in both cases)):
     ```
     git co -b releases/metafacture-core
     ```
 
- 1. Let the release be build, signed and uploaded:
+ 1. Let the release be build and uploaded:
     ```
     ./gradlew clean; ./gradlew install; ./gradlew uploadArchives
     ```
 
- 1. Finally, go to oss.sonatype.org , check the `Staging Repositories` when it's finished, click on `Close` and if everything is good on `Release`.
+ 1. Finally, go to oss.sonatype.org , check the `Staging Repositories` when it's finished, click on `Close` and if everything is good on `Release`. The artifacts are uploaded to maven central. Once published they can't be removed.
 
