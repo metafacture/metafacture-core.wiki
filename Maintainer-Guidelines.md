@@ -49,7 +49,7 @@ snapshotRepositoryPassword=$yourSonatypePassword
 ## Making a release candidate
 *Release candidates should be tested by different people before releasing!*
 
-The following commands prepare your release.
+The following commands prepare your release candidate:
 
  1. Create a signed tag:
     ```
