@@ -26,7 +26,7 @@ Merge pull-request #PULLREQUEST-ID from cboehme/fix-xy
 The code is quality-checked by sonarqube. The [result is uploaded to sonarcloud.io](https://sonarcloud.io/dashboard?id=org.metafacture%3Ametafacture-core). For identifying the travis variable `SONARCLOUD_TOKEN` is used.
 
 # Releasing
-We shall make releases quarterly. 
+We shall make releases quarterly. Approximate timetable is every Januar, April, July, October.
 
 Releasing involves to first make and test the release candidate before actually make the release. Note that we provide a *github release for manual download* as well as a *release on maven central* to be consumed as a library. 
 
