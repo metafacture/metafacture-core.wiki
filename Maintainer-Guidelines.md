@@ -27,6 +27,7 @@ The code is quality-checked by sonarqube. The [result is uploaded to sonarcloud.
 
 # Releasing
 We shall make releases quarterly. Approximate timetable is every Januar, April, July, October.
+We publish more often `master-SNAPSHOT` builds.
 
 Releasing involves to first make and test the release candidate before actually make the release. Note that we provide a *github release for manual download* as well as a *release on maven central* to be consumed as a library. 
 
@@ -47,6 +48,16 @@ snapshotRepositoryUrl=http://oss.sonatype.org/content/repositories/snapshots
 snapshotRepositoryUser=$yourSonatypeUsername
 snapshotRepositoryPassword=$yourSonatypePassword 
 ``` 
+## Publish `master-SNAPSHOT` builds
+These are done more often, in irregular intervals. They are not considered stable and may break your application, so be caution when using them.
+
+The process is equal to the making of a release candidate, but without making any tags:
+
+ 1. build and upload the `master-SNAPSHOT`:
+     ```
+     git pull; git checkout master;
+     ```
+  1. proceed as described in [making a release candidate at sonatype](https://github.com/metafacture/metafacture-core/wiki/Maintainer-Guidelines#making-a-release-candidate) starting with item "Now you can build and upload".
 
 ## Making a release candidate
 *Release candidates should be tested by different people before releasing!*
