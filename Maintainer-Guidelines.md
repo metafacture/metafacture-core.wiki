@@ -146,12 +146,7 @@ It's going from your local git repo to Sonatype to Maven Central. Each station r
     ```
     git status
     ```
- 1. Create a release branch (not mandatory as long as you have made the signed tag (`./gradlew` will detect the `releases` branch or detet the SCM tag and build a release in both cases)):
-    ```
-    git co -b releases/metafacture-core
-    ```
-
- 1. Let the release be build and uploaded:
+ 1. Let the release be build and uploaded (the SCM tag will be detected and the release be built): 
     ```
     ./gradlew clean; ./gradlew install; ./gradlew uploadArchives
     ```
