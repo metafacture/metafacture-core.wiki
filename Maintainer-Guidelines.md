@@ -96,6 +96,7 @@ The following commands prepare your release candidate (you can skip the "github 
      ./gradlew clean; ./gradlew install; ./gradlew uploadArchives
      ```
   1. Go to [sonatype's snapshot repository](https://oss.sonatype.org/index.html#nexus-search;gav~org.metafacture) and type in the correct `Version` to see if it is already available there (can take some minutes). [Example for `feature-5.3.1-rc1-SNAPSHOT`](https://oss.sonatype.org/index.html#nexus-search;gav~org.metafacture~~feature-5.3.1-rc1-SNAPSHOT~~).
+#### Consume the release candidate
   1. Now the release candidate is available to be consumed. Configure your build system properly, e.g. for Maven update your `pom.xml`:
       ```xml
       <repositories>
