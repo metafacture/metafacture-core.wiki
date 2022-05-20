@@ -78,7 +78,7 @@ The following commands prepare your release candidate:
     ```
  1. Finally, push the new tag to GitHub.:
     ```
-    git push --follow-tags metafacture-core-A.B.C-rcN
+    git push origin master --follow-tags metafacture-core-A.B.C-rcN
     ``` 
  1. Now the tag is available at github. You can manually choose to [draft a new release candidate on github]( https://github.com/metafacture/metafacture-core/releases/new).
  1. To make `./gradlew` build a SNAPSHOT (which is mandatory for sonatype to provide the rc via their [snapshot repository (directory browsing is forbidden)](https://oss.sonatype.org/content/repositories/snapshots) the tag must be removed locally:
@@ -124,7 +124,7 @@ It's going from your local git repo to Sonatype to Maven Central. Each station r
     ```
     If it doesn't exist yet, create it:
     ```
-    git tag -s metafacture-core-A.B.C-rcN
+    git tag -s metafacture-core-A.B.C
     ```
  1. Make sure you have that signed tag pushed to github:
     ```
