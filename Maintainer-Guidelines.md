@@ -62,8 +62,9 @@ The process is equal to the making of a release candidate, but without making an
 ## Making a release candidate
 *Release candidates should be tested by different people before releasing!*
 
-The following commands prepare your release candidate:
+The following commands prepare your release candidate (you can skip the "github release" section and start with "upload to sonatype"):
 
+### Github release
  1. Create a signed tag:
     ```
     git tag -s metafacture-core-A.B.C-rcN
@@ -85,7 +86,12 @@ The following commands prepare your release candidate:
     ```
     git tag -d metafacture-core-A.B.C-rcN
     ```
-  1. Now you can build and upload the rc (note that `./gradlew` should inform you to make a "snapshot build"):
+### Upload to sonatype
+  1. Make an rc-branch (necessary for gradle to pickup the proper name):
+     ```
+     git checkout -b A.B.C-rcN
+     ```
+  1. Now you can build and upload the rc to sonatype (note that `./gradlew` should inform you to make a "snapshot build"):
      ```
      ./gradlew clean; ./gradlew install; ./gradlew uploadArchives
      ```
