@@ -151,5 +151,5 @@ It's going from your local git repo to Sonatype to Maven Central. Each station r
     ./gradlew clean; ./gradlew install; ./gradlew uploadArchives
     ```
 
- 1. Finally, go to oss.sonatype.org , check the `Staging Repositories` when it's finished, click on `Close` and if everything is good on `Release`. The artifacts are uploaded to maven central. Once published they can't be removed.
+ 1. Finally, go to oss.sonatype.org , check the `Staging Repositories` when it's finished, click on `Close`. If everything is good publish with clicking on `Release` - attention, because once published it can't be removed. The artifacts are uploaded to maven central (which may take some time). You can check that it's actually in the publishing pipeline by clicking on `Views/Repositories->Repositories`, then type in the `Path lookup` field `org/metafacture/` and click on version. 
 
