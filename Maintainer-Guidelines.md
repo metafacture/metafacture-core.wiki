@@ -57,47 +57,29 @@ The process is equal to the making of a release candidate, but without making an
      ```
      git pull; git checkout master;
      ```
-  1. proceed as described in [making a release candidate at sonatype](https://github.com/metafacture/metafacture-core/wiki/Maintainer-Guidelines#making-a-release-candidate) starting with item "Now you can build and upload".
+  1. proceed as described in [Release candidate - Upload to Sonatype](https://github.com/metafacture/metafacture-core/wiki/Maintainer-Guidelines#upload-to-sonatype)
 
-## Making a release candidate
+## Release candidate
 *Release candidates should be tested by different people before releasing!*
 
-The following commands prepare your release candidate (you can skip the "github release" section and start with "upload to sonatype"):
+### Prepare your release candidate
 
-### Github release
- 1. Create a signed tag:
-    ```
-    git tag -s metafacture-core-A.B.C-rcN
-    ```
- 1. When prompted, add a sensible commit message. For instance, something like:
-    ```
-    Publish first release of the Metafacture A line
-    ```
- 1. Optionally, you can now test the build locally by invoking a gradle target:
-    ```
-    ./gradlew assemble
-    ```
- 1. Finally, push the new tag to GitHub.:
-    ```
-    git push origin master --follow-tags metafacture-core-A.B.C-rcN
-    ``` 
- 1. Now the tag is available at github. You can manually choose to [draft a new release candidate on github]( https://github.com/metafacture/metafacture-core/releases/new).
- 1. To make `./gradlew` build a SNAPSHOT (which is mandatory for sonatype to provide the rc via their [snapshot repository (directory browsing is forbidden)](https://oss.sonatype.org/content/repositories/snapshots) the tag must be removed locally:
-    ```
-    git tag -d metafacture-core-A.B.C-rcN
-    ```
-### Upload to sonatype
   1. Make an rc-branch (necessary for gradle to pickup the proper name):
      ```
      git checkout -b A.B.C-rcN
      ```
-  1. Now you can build and upload the rc to sonatype (note that `./gradlew` should inform you to make a "snapshot build"):
+ 1. Optionally, you can now test the build locally by invoking a gradle target:
+    ```
+    ./gradlew assemble
+    ```
+### Upload to Sonatype
+  1. Now you can build and upload the release candidate to sonatype (note that `./gradlew` should inform you to make a "snapshot build"):
      ```
      ./gradlew clean; ./gradlew install; ./gradlew uploadArchives
      ```
-  1. Go to [sonatype's snapshot repository](https://oss.sonatype.org/index.html#nexus-search;gav~org.metafacture) and type in the correct `Version` to see if it is already available there (can take some minutes). [Example for `feature-5.3.1-rc1-SNAPSHOT`](https://oss.sonatype.org/index.html#nexus-search;gav~org.metafacture~~feature-5.3.1-rc1-SNAPSHOT~~).
-#### Consume the release candidate
-  1. Now the release candidate is available to be consumed. Configure your build system properly, e.g. for Maven update your `pom.xml`:
+  1. Go to [Sonatype's snapshot repository](https://oss.sonatype.org/index.html#nexus-search;gav~org.metafacture) and type in the correct `Version` to see if it is already available there (can take some minutes). [Example for `feature-5.3.1-rc1-SNAPSHOT`](https://oss.sonatype.org/index.html#nexus-search;gav~org.metafacture~~feature-5.3.1-rc1-SNAPSHOT~~).
+### Consume the SNAPSHOT
+  1. Now the release candidate (or master-SNAPSHOT) is available to be consumed. Configure your build system properly, e.g. for Maven update your `pom.xml`:
       ```xml
       <repositories>
           <repository>
@@ -132,6 +114,10 @@ It's going from your local git repo to Sonatype to Maven Central. Each station r
     If it doesn't exist yet, create it:
     ```
     git tag -s metafacture-core-A.B.C
+    ```
+ 1. When prompted, add a sensible commit message. For instance, something like:
+    ```
+    Publish first release of the Metafacture A line
     ```
  1. Make sure you have that signed tag pushed to github:
     ```
