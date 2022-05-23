@@ -127,7 +127,7 @@ It's going from your local git repo to Sonatype to Maven Central. Each station r
     ```
     git push origin  metafacture-core-A.B.C
     ```
- 1. Now the tag is available at github. You can manually choose to [draft a new release on github]( https://github.com/metafacture/metafacture-core/releases/new).
+ 1. Now the tag is available at github. You can manually choose to [draft a new release on github]( https://github.com/metafacture/metafacture-core/releases/new). The `*dist*` files must be uploaded manually.
  1. Make sure to have a *clean* git directory (otherwise only a SNAPSHOT will be build):
     ```
     git status
