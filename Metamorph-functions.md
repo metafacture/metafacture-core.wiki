@@ -53,6 +53,16 @@ in:      ("a","b")("c","d")  ...
 out:   ("a","1")("c","2")  ...
 ```
 
+#    dateformat 
+Formats dates
+
+```xml
+in: ("2018-08-26")
+<dateformat inputformat="yyyy-MM-dd" outputformat="FULL" era="AD" removeLeadingZeros="false" language="de"/>
+out:("Sonntag\, 26. August 2018")
+```
+
+
 #    equals
 Filtering based on equality.
 ```xml
