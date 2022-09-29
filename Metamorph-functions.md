@@ -57,9 +57,9 @@ out:   ("a","1")("c","2")  ...
 Formats dates
 
 ```xml
-in: ("2018-08-26")
+in: ("a","2018-08-26")
 <dateformat inputformat="yyyy-MM-dd" outputformat="FULL" era="AD" removeLeadingZeros="false" language="de"/>
-out:("Sonntag\, 26. August 2018")
+out:("a","Sonntag\, 26. August 2018")
 ```
 
 
