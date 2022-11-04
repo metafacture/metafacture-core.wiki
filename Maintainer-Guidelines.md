@@ -72,6 +72,18 @@ The process is equal to the making of a release candidate, but without making an
     ```
     ./gradlew assemble
     ```
+ 1. Make an annotated signed tag:
+    ```
+    git tag -s A.B.C-rcN
+    ```
+ 1. Push the annotated signed tag to github:
+    ```
+    git push origin tag A.B.C-rcN
+    ```
+
+### Publish to GithubPackages
+   Just push your properly named branch to GitHub. The `-rc` , part of the branch's name, will trigger the publishing to GitHUb packages.
+
 ### Upload to Sonatype
   1. Now you can build and upload the release candidate to sonatype (note that `./gradlew` should inform you to make a "snapshot build"):
      ```
