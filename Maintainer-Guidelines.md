@@ -66,7 +66,7 @@ The process is equal to the making of a release candidate, but without making an
 
   1. Make an rc-branch (necessary for gradle to pickup the proper name):
      ```
-     git checkout -b A.B.C-rcN
+     git checkout -b metafacture-core-A.B.C-rcN
      ```
  1. Optionally, you can now test the build locally by invoking a gradle target:
     ```
@@ -74,11 +74,11 @@ The process is equal to the making of a release candidate, but without making an
     ```
  1. Make an annotated signed tag:
     ```
-    git tag -s A.B.C-rcN
+    git tag -s metafacture-core-A.B.C-rcN
     ```
  1. Push the annotated signed tag to github:
     ```
-    git push origin tag A.B.C-rcN
+    git push origin tag metafacture-core-A.B.C-rcN
     ```
 
 ### Publish to GithubPackages
