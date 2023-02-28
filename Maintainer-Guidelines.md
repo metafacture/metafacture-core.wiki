@@ -83,7 +83,7 @@ The process is equal to the making of a release candidate, but without making an
     ```
 
 ### Publish to [GithubPackages](https://github.com/orgs/metafacture/packages?repo_name=metafacture-core)
-   Just push your properly named branch to GitHub. The `-rc` , part of the branch's name, will trigger the publishing to GitHUb packages. Note that `Packages` is not the same as `Releases`.
+   Just push your properly named branch to GitHub. The `-rc` , part of the branch's name, will trigger the publishing to GitHUb packages. Note that `Packages` is not the same as [`Releases`](https://github.com/metafacture/metafacture-core/releases).
 
 ### Upload to Sonatype
   1. Now you can build and upload the release candidate to sonatype (note that `./gradlew` should inform you to make a "snapshot build"):
