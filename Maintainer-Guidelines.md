@@ -74,11 +74,12 @@ The process is equal to the making of a release candidate, but without making an
     ```
  1. Make an annotated signed tag:
     ```
-    git tag -s metafacture-core-A.B.C-rcN
+    git tag -s A.B.C-rcN
     ```
+    (leave out the ` metafacture-core-` to avoid git "error: src refspec ... matches more than one" for having a tag named the same as the branch.)
  1. Push the annotated signed tag to github:
     ```
-    git push origin tag metafacture-core-A.B.C-rcN
+    git push origin tag A.B.C-rcN
     ```
 
 ### Publish to GithubPackages
