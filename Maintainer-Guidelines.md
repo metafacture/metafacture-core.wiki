@@ -66,27 +66,28 @@ The process is equal to the making of a release candidate, but without making an
 
   1. Make an rc-branch (necessary for gradle to pickup the proper name):
      ```
-     git checkout -b metafacture-core-A.B.C-rcN
+     git checkout -b A.B.C-rcN
      ```
+    (leave out the ` metafacture-core-` to avoid later the git "error: src refspec ... matches more than one" when you push the annotated git tag for having a tag named the same as the branch is not possible.)
+
  1. Optionally, you can now test the build locally by invoking a gradle target:
     ```
     ./gradlew assemble
     ```
  1. Make an annotated signed tag:
     ```
-    git tag -s A.B.C-rcN
+    git tag -s metafacture-core-A.B.C-rcN
     ```
-    (leave out the ` metafacture-core-` to avoid git "error: src refspec ... matches more than one" for having a tag named the same as the branch.)
- 1. Push the annotated signed tag to github:
+   1. Push the annotated signed tag to github:
     ```
-    git push origin tag A.B.C-rcN
+    git push origin tag metafacture-core-A.B.C-rcN
     ```
 
 ### Publish to [GithubPackages](https://github.com/orgs/metafacture/packages?repo_name=metafacture-core)
    Just push your properly named branch to GitHub. The `-rc` , part of the branch's name, will trigger the publishing to GitHUb packages. Note that `Packages` is not the same as [`Releases`](https://github.com/metafacture/metafacture-core/releases).
 
 ### Upload to Sonatype
-  1. Now you can build and upload the release candidate to sonatype (note that `./gradlew` should inform you to make a "snapshot build"):
+  1. Now you can build and upload the release candidate to sonatype (note that `./gradlew` should inform you to make a "snapshot build". If the version doesn't end with `-SNAPSHOT` the artifacts will not be uploaded to sonatypes snapshot repository!). Also, comment out `releaseRepositoryUrl...` in your `gradle.properties` so that the `snapshotRepository` will be used. Then:
      ```
      ./gradlew clean; ./gradlew install; ./gradlew uploadArchives
      ```
