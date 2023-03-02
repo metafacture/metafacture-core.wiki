@@ -68,7 +68,7 @@ The process is equal to the making of a release candidate, but without making an
      ```
      git checkout -b A.B.C-rcN
      ```
-    (leave out the ` metafacture-core-` to avoid later the git "error: src refspec ... matches more than one" when you push the annotated git tag for having a tag named the same as the branch is not possible.)
+(leave out the ` metafacture-core-` to avoid later the git "error: src refspec ... matches more than one" when you push the annotated git tag for having a tag named the same as the branch is not possible.)
 
  1. Optionally, you can now test the build locally by invoking a gradle target:
     ```
