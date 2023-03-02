@@ -118,6 +118,11 @@ The process is equal to the making of a release candidate, but without making an
       ```clojure
       :repositories [["snapshots" "https://oss.sonatype.org/content/repositories/snapshots"]]
       ```
+      For sbt, add this to your build.sbt:
+      ```
+      resolvers += "Sonatype OSS Snapshots" at "https://oss.sonatype.org/content/repositories/snapshots"
+      ```
+
 ## Making a release
 It's going from your local git repo to Sonatype to Maven Central. Each station requires some manual actions so you can double check that everything is ok.
 
