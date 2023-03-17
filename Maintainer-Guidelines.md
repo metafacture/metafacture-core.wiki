@@ -74,14 +74,6 @@ The process is equal to the making of a release candidate, but without making an
     ```
     ./gradlew assemble
     ```
- 1. Make an annotated signed tag:
-    ```
-    git tag -s metafacture-core-A.B.C-rcN
-    ```
-   1. Push the annotated signed tag to github:
-    ```
-    git push origin tag metafacture-core-A.B.C-rcN
-    ```
 
 ### Publish to [GithubPackages](https://github.com/orgs/metafacture/packages?repo_name=metafacture-core)
    Just push your properly named branch to GitHub. The `-rc` , part of the branch's name, will trigger the publishing to GitHUb packages. Note that `Packages` is not the same as [`Releases`](https://github.com/metafacture/metafacture-core/releases).
@@ -91,9 +83,19 @@ The process is equal to the making of a release candidate, but without making an
      ```
      ./gradlew clean; ./gradlew install; ./gradlew uploadArchives
      ```
-  1. Go to [Sonatype's snapshot repository](https://oss.sonatype.org/index.html#nexus-search;gav~org.metafacture) and type in the correct `Version` to see if it is already available there (can take some minutes). [Example for `feature-5.3.1-rc1-SNAPSHOT`](https://oss.sonatype.org/index.html#nexus-search;gav~org.metafacture~~feature-5.3.1-rc1-SNAPSHOT~~).
+  1. Go to [Sonatype's snapshot repository](https://oss.sonatype.org/index.html#nexus-search;gav~org.metafacture) and type in the correct `Version` to see if it is already available there (can take some minutes). [Example for `5.5.1-rc1-SNAPSHOT`](https://oss.sonatype.org/index.html#nexus-search;gav~org.metafacture~~5.5.1*~~).
+
+ 1. Make an annotated signed tag: (it's important to that _after_ uploading to Sonatype's snapshot repository because otherwise the `-SNAPSHOT` will bot be appended to the release candidate thus will not land in `snapshot repository`)
+    ```
+    git tag -s metafacture-core-A.B.C-rcN
+    ```
+   1. Push the annotated signed tag to github:
+    ```
+    git push origin tag metafacture-core-A.B.C-rcN
+    ```
+
 ### Consume the SNAPSHOT
-  1. Now the release candidate (or master-SNAPSHOT) is available to be consumed. Configure your build system properly, e.g. for Maven update your `pom.xml`:
+  1. Now the release candidate (or master-SNAPSHOT) is available to be consumed. Configure your build system properly, e.g. for Maven update your `pom.xml` (after `</dependencies>`):
       ```xml
       <repositories>
           <repository>
