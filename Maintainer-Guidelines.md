@@ -95,7 +95,9 @@ The process is equal to the making of a release candidate, but without making an
     ```
 
 ### Consume the SNAPSHOT
-  1. Now the release candidate (or master-SNAPSHOT) is available to be consumed. Configure your build system properly, e.g. for Maven update your `pom.xml` (after `</dependencies>`):
+  1. See e.g. [Example for 5.5.1-rc1-SNAPSHOT](https://oss.sonatype.org/index.html#nexus-search;gav~org.metafacture~~5.5.1*~~) how to configure the dependency
+  1. Configure your build system to use Sonatype's Snapshot Repository to be able to load the dependencies of the release candidate (or master-SNAPSHOT).
+     For Maven update your `pom.xml` (after `</dependencies>`):
       ```xml
       <repositories>
           <repository>
