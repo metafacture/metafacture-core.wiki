@@ -96,7 +96,16 @@ The process is equal to the making of a release candidate, but without making an
   ```
   git tag -s metafacture-core-A.B.C-rcN
   ```
-   Push your properly named branch to GitHub. The `-rc` , part of the branch's name, in conjunction with the annotated tag (which prevents the `-SNAPSHOT` suffix), will trigger the publishing to GitHUb packages. Note that `Packages` is not the same as [`Releases`](https://github.com/metafacture/metafacture-core/releases).
+   Push your properly named branch to GitHub. The `-rc` , part of the branch's name.Because there is `fetch --no-tags` in `actions/checkout@v2` the `-SNAPSHOT` suffix will always be appended (in comparison to doing `gradlew publish` locally, which will find the `SCM tag`). The publishing to GitHUb packages is triggered then.
+(if we don't want `-SMAPSHOT` we may want to remove the `-SNAPHSOT` in `build.gradle`:
+
+   ```
+ if (grgit.branch.current().name.contains('-rc')) { ...
+    return "${grgit.branch.current().name}-SNAPSHOT"
+  }
+```
+) 
+ Note that `Packages` is not the same as [`Releases`](https://github.com/metafacture/metafacture-core/releases).
 
 
 ### Consume the SNAPSHOT
