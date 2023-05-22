@@ -1,4 +1,4 @@
-# Merging pull requests
+thub# Merging pull requests
 
 Pull requests should not be rebased (as this would rewrite git's history) but merged with the the latest master and merge as a none fast-forward merge into master.
 For example, to merge a pull request fix-xy from http://github.com/cboehme/metafacture-core the following git commands should be used:
@@ -75,9 +75,6 @@ The process is equal to the making of a release candidate, but without making an
     ./gradlew assemble
     ```
 
-### Publish to [GithubPackages](https://github.com/orgs/metafacture/packages?repo_name=metafacture-core)
-   Just push your properly named branch to GitHub. The `-rc` , part of the branch's name, will trigger the publishing to GitHUb packages. Note that `Packages` is not the same as [`Releases`](https://github.com/metafacture/metafacture-core/releases).
-
 ### Upload to Sonatype
   1. Now you can build and upload the release candidate to sonatype (note that `./gradlew` should inform you to make a "snapshot build". If the version doesn't end with `-SNAPSHOT` the artifacts will not be uploaded to sonatypes snapshot repository!). Also, comment out `releaseRepositoryUrl...` in your `gradle.properties` so that the `snapshotRepository` will be used. Then:
      ```
@@ -93,6 +90,14 @@ The process is equal to the making of a release candidate, but without making an
     ```
     git push origin tag metafacture-core-A.B.C-rcN
     ```
+
+### Publish to [GithubPackages](https://github.com/orgs/metafacture/packages?repo_name=metafacture-core)
+   1. Make an annotated signed tag if you haven't done that yet:
+  ```
+  git tag -s metafacture-core-A.B.C-rcN
+  ```
+   Push your properly named branch to GitHub. The `-rc` , part of the branch's name, in conjunction with the annotated tag (which prevents the `-SNAPSHOT` suffix), will trigger the publishing to GitHUb packages. Note that `Packages` is not the same as [`Releases`](https://github.com/metafacture/metafacture-core/releases).
+
 
 ### Consume the SNAPSHOT
   1. See e.g. [Example for 5.5.1-rc1-SNAPSHOT](https://oss.sonatype.org/index.html#nexus-search;gav~org.metafacture~~5.5.1*~~) how to configure the dependency
