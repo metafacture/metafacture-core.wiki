@@ -1,15 +1,20 @@
+# Metafacture Documentation
+
 [[Home]]
 
 ### Flux
 * [[Flux user guide]]
 * [List of available FLUX commands.](https://github.com/metafacture/metafacture-documentation/blob/master/flux-commands.md)
+* [Metafacture Flux Examples](https://github.com/hbz/metafacture-flux-examples)
 
 ### Fix
 * [FIX ReadMe](https://github.com/metafacture/metafacture-fix#metafacture-fix)
 * [Fix Functions and Cookbook](https://github.com/metafacture/metafacture-fix#functions-and-cookbook)
 
+
 ### Java Integration
 * [[Framework user guide]]
+* [Metafacture Java Examples](https://github.com/hbz/metafacture-java-examples#metafacture-java-examples)
 
 ### For Developers
 * [[Maintainer Guidelines]]
@@ -25,6 +30,7 @@
 * [Metamorph Cookbook](https://github.com/metafacture/metafacture-core/wiki/Metamorph-Cookbook)
 * [Testing Framework for Metamorph](https://github.com/metafacture/metafacture-core/wiki/Testing-Framework-for-Metamorph)
 * [Visualizing Metamorph Definitions](https://github.com/metafacture/metafacture-core/wiki/Visualizing-Metamorph-Definitions)
+* [Metamorph-Dokumentation (entstanden im Projekt linked-swissbib)](https://swissbib.gitlab.io/metamorph-doku)
 
 ### Other stuff
 * [Plugins and Tools](https://github.com/metafacture/metafacture-core/wiki/Plugins-and-Tools)
