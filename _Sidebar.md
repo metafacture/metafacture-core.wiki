@@ -25,7 +25,6 @@
 * [Metamorph User Guide](https://github.com/metafacture/metafacture-core/wiki/Metamorph-User-Guide)
 * [Metamorph functions](https://github.com/metafacture/metafacture-core/wiki/Metamorph-functions)
 * [Metamorph collectors](https://github.com/metafacture/metafacture-core/wiki/Metamorph-collectors)
-* [Metamorph collectors](https://github.com/metafacture/metafacture-core/wiki/Metamorph-collectors)
 * [Data lookup](https://github.com/metafacture/metafacture-core/wiki/Data-lookup)
 * [Integration of Java and JavaScript](https://github.com/metafacture/metafacture-core/wiki/Integration-of-Java-and-JavaScript)
 * [Metamorph Cookbook](https://github.com/metafacture/metafacture-core/wiki/Metamorph-Cookbook)
