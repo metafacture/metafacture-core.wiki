@@ -22,6 +22,7 @@
 * [Code Quality and Style](https://github.com/metafacture/metafacture-core/wiki/Code-Quality-and-Style)
 
 ### Metamorph
+* [Metamorph User Guide](https://github.com/metafacture/metafacture-core/wiki/Metamorph-User-Guide)
 * [Metamorph functions](https://github.com/metafacture/metafacture-core/wiki/Metamorph-functions)
 * [Metamorph collectors](https://github.com/metafacture/metafacture-core/wiki/Metamorph-collectors)
 * [Metamorph collectors](https://github.com/metafacture/metafacture-core/wiki/Metamorph-collectors)
