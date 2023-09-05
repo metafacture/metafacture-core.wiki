@@ -1,6 +1,5 @@
 > [!IMPORTANT]
-> This documentation is deprecated. Only the parts for Morph are still current.
-> For the new documentation see: https://github.com/metafacture/metafacture-documentation
+> This documentation is deprecated. Only the parts for Morph are still current. For the new documentation see: https://github.com/metafacture/metafacture-documentation
 
 
 ![logo](https://github.com/culturegraph/metafacture-core/wiki/img/metafacture_small.png)
