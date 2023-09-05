@@ -1,3 +1,9 @@
+> ⚠️ **_NOTE:_**
+> This documentation is deprecated. Only the parts for Morph are still current. For the new documentation see: https://github.com/metafacture/metafacture-documentation
+>
+> For the updated Framework User guide see: https://github.com/metafacture/metafacture-documentation/blob/master/Framework-User-Guide.md
+
+
 This page explains how to create a Metafacture objects and how to assemble them to form a processing pipeline. We use as an example a simple pipeline containing a Metamorph instance.
 
 
