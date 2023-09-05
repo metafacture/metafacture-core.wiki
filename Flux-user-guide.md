@@ -1,3 +1,9 @@
+
+> ⚠️ **_NOTE:_**
+> This documentation is deprecated. Only the parts for Morph are still current. For the new documentation see: https://github.com/metafacture/metafacture-documentation
+> For the updated FLUX user guide see: https://github.com/metafacture/metafacture-documentation/blob/master/Flux-User-Guide.md
+
+
 This document provides a quick introduction to Metafacture Flux, a domain specific language to build data flows for metadata processing.
 The Flux makes use of Metafacture as a stand-alone application - so you build workflows without the need of writing java code.
 
