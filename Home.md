@@ -1,6 +1,6 @@
 ![logo](https://github.com/culturegraph/metafacture-core/wiki/img/metafacture_small.png)
 
-> [!IMPORTANT]
+> ⚠️ **_NOTE:_**
 > This documentation is deprecated. Only the parts for Morph are still current. For the new documentation see: https://github.com/metafacture/metafacture-documentation
 
 Metafacture comprises three main parts: Framework, Morph and Flux. It can be extended with modules.
