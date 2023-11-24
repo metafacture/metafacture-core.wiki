@@ -154,7 +154,7 @@ It's going from your local git repo to Sonatype to Maven Central. Each station r
     ```
  1. When prompted, add a sensible commit message. For instance, something like:
     ```
-    Publish first release of the Metafacture A line
+    Release 5.7.0
     ```
  1. Make sure you have that signed tag pushed to github:
     ```
