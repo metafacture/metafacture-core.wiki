@@ -11,6 +11,7 @@
   - various ad-hoc transformations ("Metafacture -- The XSL for PICA")
 * [D:SWARM](http://www.dswarm.org/) - Project by [SLUB Dresden](http://www.slub-dresden.de/) for developing a data management platform for the automatic linking of library data
 * [project swissbib](http://www.swissbib.ch) and [linked-swissbib](http://linked.swissbib.ch)
+* [Digitales Archiv NRW, DA.NRW](https://www.danrw.de): Uses Metafacture for convert EDM (Europeana Data Model) records into JSON for ES-indexing
 
 ## download statistics
 https://service-wiki.hbz-nrw.de/display/SEM/Zugriffe+%28downloads%29+gemessen+von+Sonartype+via+Maven-Central
