@@ -4,7 +4,7 @@ This document outlines standards of code quality and code style which we would l
 
 We currently use Gradle 4.0.2, invoked by the [Gradle wrapper](https://docs.gradle.org/current/userguide/gradle_wrapper.html). For a full build execute in root directory
 ```bash
-$ ./gradlew.sh install
+$ ./gradlew.sh publishToMavenLocal
 ```
 respectively the `gradlew.bat` if you are on windows. See `build.gradle` for the build configuration. All build related issues are to be handled by gradle. 
 The folder structure of the project follows the Maven standards, except that there are directories (called `modules`) allowing a multi-module project structure.
