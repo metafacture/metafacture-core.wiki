@@ -100,7 +100,7 @@ The process is equal to the making of a release candidate, but without making an
   ```
   git tag -s metafacture-core-A.B.C-rcN
   ```
-   Push your properly named branch to GitHub. The `-rc` , part of the branch's name.Because there is `fetch --no-tags` in `actions/checkout@v2` the `-SNAPSHOT` suffix will always be appended (in comparison to doing `gradlew publish` locally, which will find the `SCM tag`). The publishing to GitHUb packages is triggered then.
+   Push your properly named branch to GitHub. The `-rc` , part of the branch's name.Because there is `fetch --no-tags` in `actions/checkout@v2` the `-SNAPSHOT` suffix will always be appended (in comparison to doing `./gradlew publishAllPublicationsToGitHubPackagesRepository` locally, which will find the `SCM tag`). The publishing to GitHUb packages is triggered then.
 (if we don't want `-SMAPSHOT` we may want to remove the `-SNAPHSOT` in `build.gradle`:
 
    ```
