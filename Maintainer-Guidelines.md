@@ -148,9 +148,9 @@ Note that `Packages` is not the same as [`Releases`](https://github.com/metafact
 
 ## Making a release
 
-It's going from your local git repo to Sonatype to Maven Central. Each station requires some manual actions so you can double check that everything is ok.
+It's going from your local Git repository to Sonatype to Maven Central. Each station requires some manual actions so you can double check that everything is ok.
 
- 1. Make sure you have a signed tag locally:
+1. Make sure you have a signed tag locally:
     ```
     git show metafacture-core-A.B.C 
     ```
@@ -158,11 +158,11 @@ It's going from your local git repo to Sonatype to Maven Central. Each station r
     ```
     git tag -s metafacture-core-A.B.C
     ```
- 1. When prompted, add a sensible commit message. For instance, something like:
+1. When prompted, add a sensible commit message. For instance, something like:
     ```
     Release 5.7.0
     ```
- 1. Make sure you have that signed tag pushed to github:
+1. Make sure you have that signed tag pushed to GitHub:
     ```
     git ls-remote --tags origin
     ```
@@ -170,19 +170,18 @@ It's going from your local git repo to Sonatype to Maven Central. Each station r
     ```
     git push origin  metafacture-core-A.B.C
     ```
- 1. Now the tag is available at github. You can manually choose to [draft a new release on github]( https://github.com/metafacture/metafacture-core/releases/new). The `*dist*` files must be uploaded manually.
- 1. Make sure to have a *clean* git directory (otherwise only a SNAPSHOT will be build):
+1. Now the tag is available at GitHub. You can manually choose to [draft a new release on GitHub](https://github.com/metafacture/metafacture-core/releases/new). The `*dist*` files must be uploaded manually.
+1. Make sure to have a *clean* Git directory (otherwise only a SNAPSHOT will be built):
     ```
     git status
     ```
- 1. Let the release be build and uploaded (the SCM tag will be detected and the release be built): 
+1. Let the release be built and uploaded (the SCM tag will be detected and the release be built): 
     ```
     ./gradlew clean; ./gradlew publishToMavenLocal; ./gradlew publishAllPublicationsToMavenRepository
     ```
-
- 1. Finally, go to oss.sonatype.org , login, check the [Staging Repositories](https://oss.sonatype.org/#stagingRepositories) and when it's finished, click on `Close`. If everything is good publish with clicking on `Release` - attention, because once published it can't be removed. The artifacts are uploaded to maven central (which may take some time). You can check that it's actually in the publishing pipeline by clicking on `Views/Repositories->Releases`, then type in the `Path lookup` field `org/metafacture/` and click on version.
+1. Finally, go to [oss.sonatype.org](https://oss.sonatype.org), log in, check the [Staging Repositories](https://oss.sonatype.org/#stagingRepositories) and when it's finished, click on `Close`. If everything is good publish with clicking on `Release` - attention, because once published it can't be removed. The artifacts are uploaded to Maven Central (which may take some time). You can check that it's actually in the publishing pipeline by clicking on `Views/Repositories->Releases`, then type in the `Path lookup` field `org/metafacture/` and click on version.
 
 ## Release Metafacture-Fix
+
 As long as we have two repos we should immediately also release metafacture-fix: 
 Go update [Metafacture-Fix](https://github.com/metafacture/metafacture-fix/) and follow https://github.com/metafacture/metafacture-fix/wiki/Maintainer-Guidelines.
-
