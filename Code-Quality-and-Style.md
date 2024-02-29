@@ -2,7 +2,7 @@ This document outlines standards of code quality and code style which we would l
 
 # Build Environment
 
-We currently use Gradle 4.0.2, invoked by the [Gradle wrapper](https://docs.gradle.org/current/userguide/gradle_wrapper.html). For a full build execute in root directory
+We currently use Gradle, invoked by the [Gradle wrapper](https://docs.gradle.org/current/userguide/gradle_wrapper.html). For a full build execute in root directory
 ```bash
 $ ./gradlew.sh publishToMavenLocal
 ```
