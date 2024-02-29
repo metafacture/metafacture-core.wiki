@@ -49,101 +49,105 @@ releaseRepositoryPassword=$yourSonatypePassword
 snapshotRepositoryUrl=http://oss.sonatype.org/content/repositories/snapshots
 snapshotRepositoryUser=$yourSonatypeUsername
 snapshotRepositoryPassword=$yourSonatypePassword 
-``` 
+```
+
 ## Publish `master-SNAPSHOT` builds
-These are done more often, in irregular intervals. They are not considered stable and may break your application, so be caution when using them.
+
+These are done more often, in irregular intervals. They are not considered stable and may break your application, so be cautious when using them.
 
 The process is equal to the making of a release candidate, but without making any tags:
 
- 1. build and upload the `master-SNAPSHOT`:
-     ```
-     git pull; git checkout master;
-     ```
-  1. proceed as described in [Release candidate - Upload to Sonatype](https://github.com/metafacture/metafacture-core/wiki/Maintainer-Guidelines#upload-to-sonatype)
+1. build and upload the `master-SNAPSHOT`:
+    ```
+    git pull; git checkout master;
+    ```
+1. proceed as described in [Release candidate - Upload to Sonatype](https://github.com/metafacture/metafacture-core/wiki/Maintainer-Guidelines#upload-to-sonatype)
 
 ## Release candidate
+
 *Release candidates should be tested by different people before releasing!*
 
 ### Prepare your release candidate
 
-  1. Make an rc-branch (necessary for gradle to pickup the proper name):
-     ```
-     git checkout -b A.B.C-rcN
-     ```
-(leave out the ` metafacture-core-` to avoid later the git "error: src refspec ... matches more than one" when you push the annotated git tag for having a tag named the same as the branch is not possible.)
-
- 1. Optionally, you can now test the build locally by invoking a gradle target:
+1. Make an rc-branch (necessary for Gradle to pick up the proper name):
+    ```
+    git checkout -b A.B.C-rcN
+    ```
+    (leave out the ` metafacture-core-` to avoid later the git "error: src refspec ... matches more than one" when you push the annotated git tag for having a tag named the same as the branch is not possible)
+1. Optionally, you can now test the build locally by invoking a Gradle target:
     ```
     ./gradlew assemble
     ```
 
 ### Upload to Sonatype
-  1. Now you can build and upload the release candidate to sonatype (note that `./gradlew` should inform you to make a "snapshot build". If the version doesn't end with `-SNAPSHOT` the artifacts will not be uploaded to sonatypes snapshot repository!):
-     ```
-     ./gradlew clean; ./gradlew publishToMavenLocal; ./gradlew publishAllPublicationsToMavenRepository
-     ```
-  1. Go to [Sonatype's snapshot repository](https://oss.sonatype.org/index.html#nexus-search;gav~org.metafacture) and type in the correct `Version` to see if it is already available there (can take some minutes). [Example for `5.5.1-rc1-SNAPSHOT`](https://oss.sonatype.org/index.html#nexus-search;gav~org.metafacture~~5.5.1*~~).
 
- 1. Make an annotated signed tag: (it's important to that _after_ uploading to Sonatype's snapshot repository because otherwise the `-SNAPSHOT` will bot be appended to the release candidate thus will not land in `snapshot repository`)
+1. Now you can build and upload the release candidate to Sonatype (note that `./gradlew` should inform you to make a "snapshot build". If the version doesn't end with `-SNAPSHOT` the artifacts will not be uploaded to Sonatype's snapshot repository!):
+    ```
+    ./gradlew clean; ./gradlew publishToMavenLocal; ./gradlew publishAllPublicationsToMavenRepository
+    ```
+1. Go to [Sonatype's snapshot repository](https://oss.sonatype.org/index.html#nexus-search;gav~org.metafacture) and type in the correct `Version` to see if it is already available there (can take some minutes). [Example for `5.5.1-rc1-SNAPSHOT`](https://oss.sonatype.org/index.html#nexus-search;gav~org.metafacture~~5.5.1*~~).
+1. Make an annotated signed tag (it's important to do that _after_ uploading to Sonatype's snapshot repository because otherwise the `-SNAPSHOT` will not be appended to the release candidate thus will not land in `snapshot repository`):
     ```
     git tag -s metafacture-core-A.B.C-rcN
     ```
-   1. Push the annotated signed tag to github:
+1. Push the annotated signed tag to GitHub:
     ```
     git push origin tag metafacture-core-A.B.C-rcN
     ```
 
-### Publish to [GithubPackages](https://github.com/orgs/metafacture/packages?repo_name=metafacture-core)
-   1. Make an annotated signed tag if you haven't done that yet:
-  ```
-  git tag -s metafacture-core-A.B.C-rcN
-  ```
-   Push your properly named branch to GitHub. The `-rc` , part of the branch's name.Because there is `fetch --no-tags` in `actions/checkout@v2` the `-SNAPSHOT` suffix will always be appended (in comparison to doing `./gradlew publishAllPublicationsToGitHubPackagesRepository` locally, which will find the `SCM tag`). The publishing to GitHUb packages is triggered then.
-(if we don't want `-SMAPSHOT` we may want to remove the `-SNAPHSOT` in `build.gradle`:
+### Publish to [Github Packages](https://github.com/orgs/metafacture/packages?repo_name=metafacture-core)
 
-   ```
- if (grgit.branch.current().name.contains('-rc')) { ...
-    return "${grgit.branch.current().name}-SNAPSHOT"
-  }
+1. Make an annotated signed tag if you haven't done that yet:
+    ```
+    git tag -s metafacture-core-A.B.C-rcN
+    ```
+1. Push your properly named branch to GitHub. Notice the `-rc` part of the branch's name. Because there is `fetch --no-tags` in `actions/checkout@v2` the `-SNAPSHOT` suffix will always be appended (in comparison to doing `./gradlew publishAllPublicationsToGitHubPackagesRepository` locally, which will find the `SCM tag`). The publishing to GitHub packages is triggered then.
+
+If we don't want `-SNAPSHOT` we may want to remove the `-SNAPSHOT` in `build.gradle`:
 ```
-) 
- Note that `Packages` is not the same as [`Releases`](https://github.com/metafacture/metafacture-core/releases).
+if (grgit.branch.current().name.contains('-rc')) { ...
+  return "${grgit.branch.current().name}-SNAPSHOT"
+}
+```
 
+Note that `Packages` is not the same as [`Releases`](https://github.com/metafacture/metafacture-core/releases).
 
 ### Consume the SNAPSHOT
-  1. See e.g. [Example for 5.5.1-rc1-SNAPSHOT](https://oss.sonatype.org/index.html#nexus-search;gav~org.metafacture~~5.5.1*~~) how to configure the dependency
-  1. Configure your build system to use Sonatype's Snapshot Repository to be able to load the dependencies of the release candidate (or master-SNAPSHOT).
-     For Maven update your `pom.xml` (after `</dependencies>`):
-      ```xml
-      <repositories>
-          <repository>
-              <id>oss.sonatype.org-snapshot</id>
-              <url>https://oss.sonatype.org/content/repositories/snapshots</url>
-              <releases>
-                   <enabled>false</enabled>
-              </releases>
-              <snapshots>
-                  <enabled>true</enabled>
-              </snapshots>
-          </repository>
-      </repositories>
-      ```
-      For Gradle, add the snapshots repository:
-      ```gradle
-      repositories {
-          maven { url 'https://oss.sonatype.org/content/repositories/snapshots' }
-      }
-      ```
-      For Leiningen, add this to your project.clj:
-      ```clojure
-      :repositories [["snapshots" "https://oss.sonatype.org/content/repositories/snapshots"]]
-      ```
-      For sbt, add this to your build.sbt:
-      ```
-      resolvers += "Sonatype OSS Snapshots" at "https://oss.sonatype.org/content/repositories/snapshots"
-      ```
+
+1. See e.g. [Example for 5.5.1-rc1-SNAPSHOT](https://oss.sonatype.org/index.html#nexus-search;gav~org.metafacture~~5.5.1*~~) how to configure the dependency.
+1. Configure your build system to use Sonatype's Snapshot Repository to be able to load the dependencies of the release candidate (or master-SNAPSHOT).  
+    For Maven update your `pom.xml` (after `</dependencies>`):
+    ```xml
+    <repositories>
+        <repository>
+            <id>oss.sonatype.org-snapshot</id>
+            <url>https://oss.sonatype.org/content/repositories/snapshots</url>
+            <releases>
+                <enabled>false</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+        </repository>
+    </repositories>
+    ```
+    For Gradle, add the snapshots repository:
+    ```gradle
+    repositories {
+        maven { url 'https://oss.sonatype.org/content/repositories/snapshots' }
+    }
+    ```
+    For Leiningen, add this to your `project.clj`:
+    ```clojure
+    :repositories [["snapshots" "https://oss.sonatype.org/content/repositories/snapshots"]]
+    ```
+    For sbt, add this to your `build.sbt`:
+    ```
+    resolvers += "Sonatype OSS Snapshots" at "https://oss.sonatype.org/content/repositories/snapshots"
+    ```
 
 ## Making a release
+
 It's going from your local git repo to Sonatype to Maven Central. Each station requires some manual actions so you can double check that everything is ok.
 
  1. Make sure you have a signed tag locally:
