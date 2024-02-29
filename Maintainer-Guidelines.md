@@ -175,7 +175,7 @@ It's going from your local git repo to Sonatype to Maven Central. Each station r
     ```
  1. Let the release be build and uploaded (the SCM tag will be detected and the release be built): 
     ```
-    ./gradlew clean; ./gradlew install; ./gradlew uploadArchives
+    ./gradlew clean; ./gradlew publishToMavenLocal; ./gradlew publishAllPublicationsToMavenRepository
     ```
 
  1. Finally, go to oss.sonatype.org , login, check the [Staging Repositories](https://oss.sonatype.org/#stagingRepositories) and when it's finished, click on `Close`. If everything is good publish with clicking on `Release` - attention, because once published it can't be removed. The artifacts are uploaded to maven central (which may take some time). You can check that it's actually in the publishing pipeline by clicking on `Views/Repositories->Releases`, then type in the `Path lookup` field `org/metafacture/` and click on version.
