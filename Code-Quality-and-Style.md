@@ -80,4 +80,4 @@ Further plugins for code analysis:
 * [Checkstyle](http://eclipse-cs.sf.net/update/")
 * [PMD](http://pmd.sourceforge.net/eclipse)
 
-The Checkstyle configuration used in located in `config/checkstyle`.
+The Checkstyle configuration used is located in `config/checkstyle`.
