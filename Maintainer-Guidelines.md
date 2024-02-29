@@ -1,7 +1,7 @@
-thub# Merging pull requests
+# Merging pull requests
 
-Pull requests should not be rebased (as this would rewrite git's history) but merged with the the latest master and merge as a none fast-forward merge into master.
-For example, to merge a pull request fix-xy from http://github.com/cboehme/metafacture-core the following git commands should be used:
+Pull requests should not be rebased (as this would rewrite Git's history) but merged with the the latest master and merge as a none fast-forward merge into master.
+For example, to merge a pull request `fix-xy` from http://github.com/cboehme/metafacture-core the following Git commands should be used:
 ```
 # Bring master up-to-date:
 git checkout master
@@ -21,19 +21,17 @@ The commit message of the merge command should follow this format:
 ```
 Merge pull-request #PULLREQUEST-ID from cboehme/fix-xy
 ```
-# Quality checking by Sonarqube
-
-The code is quality-checked by sonarqube. The [result is uploaded to sonarcloud.io](https://sonarcloud.io/dashboard?id=org.metafacture%3Ametafacture-core). For identifying the travis variable `SONARCLOUD_TOKEN` is used.
 
 # Releasing
-We shall make releases quarterly. Approximate timetable is every Januar, April, July, October.
-We publish more often `master-SNAPSHOT` builds.
 
-Releasing involves to first make and test the release candidate before actually make the release. Note that we provide a *github release for manual download* as well as a *release on maven central* to be consumed as a library. 
+We shall make releases quarterly. Approximate timetable is every Januar, April, July, October.
+We may publish `master-SNAPSHOT` builds more frequently.
+
+Releasing involves to first make and test the release candidate before actually making the release. Note that we provide a *GitHub release for manual download* as well as a *release on Maven central* to be consumed as a library. 
 
 It's good habit to use semantic versioning in release numbers `A`.`B`.`C`, i.e. increase `A` when it's a major release breaking backward compatibility; increase `B` when it got new features; increase `C` indicating bug-fixes. A suffix like `rcN` (where `N` is a number) indicates a release candidate (`rc`).
 
-To upload to sonatype you need (as well for the release candidate as for the release) a `gradle.properties` in the root directory that looks like this:
+To upload to Sonatype you need (as well for the release candidate as for the release) a `gradle.properties` in the root directory that looks like this:
 
 ```
 signing.gnupg.executable=gpg  
