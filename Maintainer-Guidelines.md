@@ -38,17 +38,13 @@ signing.gnupg.executable=gpg
 signing.gnupg.useLegacyGpg=true  
 signing.gnupg.homeDir=$e.g."~/.gnupg"  
 signing.gnupg.keyName=$yourKeyName  
-signing.gnupg.passphrase=$keysPassphrase
+signing.password=$keysPassphrase
 # depending on gradle plugin versions etc. you may need to use:
-# signing.password=$keysPassphrase
 # signing.keyId=$yourKeyName
 # signing.secretKeyRingFile=$e.g."~/.gnupg/secring.gpg"
-releaseRepositoryUrl=https://oss.sonatype.org/service/local/staging/deploy/maven2/  
-releaseRepositoryUser=$yourSonatypeUsername  
-releaseRepositoryPassword=$yourSonatypePassword 
-snapshotRepositoryUrl=http://oss.sonatype.org/content/repositories/snapshots
-snapshotRepositoryUser=$yourSonatypeUsername
-snapshotRepositoryPassword=$yourSonatypePassword 
+
+sonatypeUsername=$username
+sonatypePassword=$password
 ```
 
 ## Publish `master-SNAPSHOT` builds
