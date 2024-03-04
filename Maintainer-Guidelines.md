@@ -79,7 +79,7 @@ The process is equal to the making of a release candidate, but without making an
 
 1. Now you can build and upload the release candidate to Sonatype (note that `./gradlew` should inform you to make a "snapshot build". If the version doesn't end with `-SNAPSHOT` the artifacts will not be uploaded to Sonatype's snapshot repository!):
     ```
-    ./gradlew clean; ./gradlew publishToMavenLocal; ./gradlew publishAllPublicationsToMavenRepository
+    ./gradlew clean; ./gradlew publishToMavenLocal; ./gradlew  publishToSonatype
     ```
 1. Go to [Sonatype's snapshot repository](https://oss.sonatype.org/index.html#nexus-search;gav~org.metafacture) and type in the correct `Version` to see if it is already available there (can take some minutes). [Example for `5.5.1-rc1-SNAPSHOT`](https://oss.sonatype.org/index.html#nexus-search;gav~org.metafacture~~5.5.1*~~).
 1. Make an annotated signed tag (it's important to do that _after_ uploading to Sonatype's snapshot repository because otherwise the `-SNAPSHOT` will not be appended to the release candidate thus will not land in `snapshot repository`):
@@ -144,7 +144,7 @@ Note that `Packages` is not the same as [`Releases`](https://github.com/metafact
 
 ## Making a release
 
-It's going from your local Git repository to Sonatype to Maven Central. Each station requires some manual actions so you can double check that everything is ok.
+a) It's going from your local Git repository to Sonatype to Maven Central. Each station requires some manual actions so you can double check that everything is ok. b) A release should also be published to github.
 
 1. Make sure you have a signed tag locally:
     ```
@@ -166,14 +166,18 @@ It's going from your local Git repository to Sonatype to Maven Central. Each sta
     ```
     git push origin  metafacture-core-A.B.C
     ```
-1. Now the tag is available at GitHub. You can manually choose to [draft a new release on GitHub](https://github.com/metafacture/metafacture-core/releases/new). The `*dist*` files must be uploaded manually.
+1. Now the tag is available at GitHub. You can manually choose to [draft a new release on GitHub](https://github.com/metafacture/metafacture-core/releases/new). The signed `*dist*` files must be uploaded manually. They are produced like this:
+    ```
+    ./gradlew metafacture-runner:signArchive
+    ```
+    and can be found in `metafacture-core/metafacture-runner/build/distributions/`.
 1. Make sure to have a *clean* Git directory (otherwise only a SNAPSHOT will be built):
     ```
     git status
     ```
 1. Let the release be built and uploaded (the SCM tag will be detected and the release be built): 
     ```
-    ./gradlew clean; ./gradlew publishToMavenLocal; ./gradlew publishAllPublicationsToMavenRepository
+    ./gradlew clean; ./gradlew publishToMavenLocal; ./gradlew publishToSonatype
     ```
 1. Finally, go to [oss.sonatype.org](https://oss.sonatype.org), log in, check the [Staging Repositories](https://oss.sonatype.org/#stagingRepositories) and when it's finished, click on `Close`. If everything is good publish with clicking on `Release` - attention, because once published it can't be removed. The artifacts are uploaded to Maven Central (which may take some time). You can check that it's actually in the publishing pipeline by clicking on `Views/Repositories->Releases`, then type in the `Path lookup` field `org/metafacture/` and click on version.
 
