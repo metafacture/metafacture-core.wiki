@@ -91,7 +91,7 @@ The process is equal to the making of a release candidate, but without making an
     git push origin tag metafacture-core-A.B.C-rcN
     ```
 
-### Publish to [Github Packages](https://github.com/orgs/metafacture/packages?repo_name=metafacture-core)
+### Publish to [GitHub Packages](https://github.com/orgs/metafacture/packages?repo_name=metafacture-core)
 
 1. Make an annotated signed tag if you haven't done that yet:
     ```
@@ -144,7 +144,7 @@ Note that `Packages` is not the same as [`Releases`](https://github.com/metafact
 
 ## Making a release
 
-a) It's going from your local Git repository to Sonatype to Maven Central. Each station requires some manual actions so you can double check that everything is ok. b) A release should also be published to github.
+a) It's going from your local Git repository to Sonatype to Maven Central. Each station requires some manual actions so you can double check that everything is ok. b) A release should also be published to GitHub.
 
 1. Make sure you have a signed tag locally:
     ```
