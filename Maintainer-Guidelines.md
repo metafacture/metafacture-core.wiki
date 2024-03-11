@@ -170,7 +170,7 @@ a) It's going from your local Git repository to Sonatype to Maven Central. Each 
     ```
     ./gradlew metafacture-runner:signArchive
     ```
-    and can be found in `metafacture-core/metafacture-runner/build/distributions/`.
+    and can be found in `metafacture-core/metafacture-runner/build/distributions/` (don't mind the `Source code` for that is created by GitHub automatically).
 1. Make sure to have a *clean* Git directory (otherwise only a SNAPSHOT will be built):
     ```
     git status
