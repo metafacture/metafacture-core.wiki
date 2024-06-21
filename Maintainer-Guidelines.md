@@ -46,7 +46,7 @@ signing.password=$keysPassphrase
 #  Go to profile
 #  Change the pulldown from “Summary” to “User Token”
 #  Click on “Access User Token”
-sonatypeUsername=$usernameOfAccessUserTokej
+sonatypeUsername=$usernameOfAccessUserToken
 sonatypePassword=$token
 ```
 
