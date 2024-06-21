@@ -42,9 +42,12 @@ signing.password=$keysPassphrase
 # depending on gradle plugin versions etc. you may need to use:
 # signing.keyId=$yourKeyName
 # signing.secretKeyRingFile=$e.g."~/.gnupg/secring.gpg"
-
-sonatypeUsername=$username
-sonatypePassword=$password
+#  Go to https://s01.oss.sonatype.org/
+#  Go to profile
+#  Change the pulldown from “Summary” to “User Token”
+#  Click on “Access User Token”
+sonatypeUsername=$usernameOfAccessUserTokej
+sonatypePassword=$token
 ```
 
 ## Publish `master-SNAPSHOT` builds
