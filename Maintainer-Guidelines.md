@@ -96,15 +96,11 @@ The process is equal to the making of a release candidate, but without making an
 
 ### Publish to [GitHub Packages](https://github.com/orgs/metafacture/packages?repo_name=metafacture-core)
 
-1. Switch back to master (so in combination with the signed tag (see below) an SCM tag can be found and the proper named files are generated):
+1. Push your properly named branch to GitHub. Notice the `-rc` part of the branch's name:
     ```
-    git checkout master
+    git push origin A.B.C-rcN
     ```
-1. Make an annotated signed tag if you haven't done that yet:
-    ```
-    git tag -s metafacture-core-A.B.C-rcN
-    ```
-1. Push your properly named branch to GitHub. Notice the `-rc` part of the branch's name. Because there is `fetch --no-tags` in `actions/checkout@v2` the `-SNAPSHOT` suffix will always be appended (in comparison to doing `./gradlew publishAllPublicationsToGitHubPackagesRepository` locally, which will find the `SCM tag`). The publishing to GitHub packages is triggered then.
+ Because there is `fetch --no-tags` in `actions/checkout@v2` the `-SNAPSHOT` suffix will always be appended (in comparison to doing `./gradlew publishAllPublicationsToGitHubPackagesRepository` locally, which will find the `SCM tag`). The publishing to GitHub packages is triggered then.
 
 If we don't want `-SNAPSHOT` we may want to remove the `-SNAPSHOT` in `build.gradle`:
 ```
