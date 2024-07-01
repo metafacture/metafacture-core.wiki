@@ -149,9 +149,9 @@ Note that `Packages` is not the same as [`Releases`](https://github.com/metafact
 
 a) It's going from your local Git repository to Sonatype to Maven Central. Each station requires some manual actions so you can double check that everything is ok. b) A release should also be published to GitHub.
 
-1. Switch to `master` branch- Merge the approved `rc` into master:
+1. Switch to `master` branch. Merge the approved `rc` into master:
    ```
-   git switch master; pull --no-ff origin A.B.C-rcN;
+   git switch master; pull --no-ff origin A.B.C-rcN; git push origin master
    ```
 
 1. Make sure you have a signed tag locally:
