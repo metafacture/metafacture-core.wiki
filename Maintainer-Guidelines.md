@@ -151,7 +151,7 @@ a) It's going from your local Git repository to Sonatype to Maven Central. Each 
 
 1. Switch to `master` branch- Merge the approved `rc` into master:
    ```
-   git switch master; pull --no-ff origin $your-approved-rc;
+   git switch master; pull --no-ff origin A.B.C-rcN;
    ```
 
 1. Make sure you have a signed tag locally:
