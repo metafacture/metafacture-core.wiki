@@ -7,7 +7,7 @@
 
 ### Flux
 * [[Flux user guide]]
-* [List of available FLUX commands.](https://github.com/metafacture/metafacture-documentation/blob/master/flux-commands.md)
+* [List of available FLUX commands.](https://github.com/metafacture/metafacture-documentation/blob/master/docs/flux/flux-commands.md)
 * [Metafacture Flux Examples](https://github.com/hbz/metafacture-flux-examples)
 
 ### Fix
