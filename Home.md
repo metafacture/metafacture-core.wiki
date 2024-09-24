@@ -27,10 +27,3 @@ If you would like to visualize a definition as a data flow, see [[Visualizing Me
 Flux is a scripting language to easily build and run processing pipelines. No Java programming is necessary, just a command line. To use Flux you may download the binary distribution of Metafacture.
 
 For more information on how to use Flux, see the [[Flux User Guide]].
-
-# Developer's Corner 
-Our status: ![build status](https://travis-ci.org/culturegraph/metafacture-core.png?branch=master)
-
-* [[Code Quality and Style]]
-* [Add a flux command](https://github.com/metafacture/metafacture-core/wiki/Flux-user-guide#adding-new-commands)
-* [Metafacture on Travis-CI.org](https://travis-ci.org/culturegraph/metafacture-core)
