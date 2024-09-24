@@ -1,16 +1,12 @@
 # Metafacture Documentation
 
-> ⚠️ **_NOTE:_**
-> This documentation is deprecated. Only the parts for Morph are still current. For the new documentation see: https://github.com/metafacture/metafacture-documentation
-
-[[Home]]
-
 ### Flux
 * [[Flux user guide]]
 * [List of available FLUX commands.](https://github.com/metafacture/metafacture-documentation/blob/master/docs/flux/flux-commands.md)
 * [Metafacture Flux Examples](https://github.com/hbz/metafacture-flux-examples)
 
 ### Fix
+_Fix or Metamorph - you can choose between one of them. Fix is recommended for the most users._
 * [FIX ReadMe](https://github.com/metafacture/metafacture-fix#metafacture-fix)
 * [Fix Functions and Cookbook](https://github.com/metafacture/metafacture-fix#functions-and-cookbook)
 
@@ -20,11 +16,13 @@
 * [Metafacture Java Examples](https://github.com/hbz/metafacture-java-examples#metafacture-java-examples)
 
 ### For Developers
-* [[Maintainer Guidelines]]
 * [[Contributor Guidelines]]
 * [Code Quality and Style](https://github.com/metafacture/metafacture-core/wiki/Code-Quality-and-Style)
+* [[How to debug]]
+* [[Maintainer Guidelines]]
 
 ### Metamorph
+_Metamorph or Fix - you can choose between one of them. Fix is recommended for the most users._
 * [Metamorph User Guide](https://github.com/metafacture/metafacture-core/wiki/Metamorph-User-Guide)
 * [Metamorph functions](https://github.com/metafacture/metafacture-core/wiki/Metamorph-functions)
 * [Metamorph collectors](https://github.com/metafacture/metafacture-core/wiki/Metamorph-collectors)
