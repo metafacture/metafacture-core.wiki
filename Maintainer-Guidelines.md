@@ -136,9 +136,9 @@ Note that `Packages` is not the same as [`Releases`](https://github.com/metafact
         maven { url 'https://oss.sonatype.org/content/repositories/snapshots' }
     }
     ```
-    For Leiningen, add this to your `project.clj`:
+    For Leiningen, add this to your `project.clj` (and be aware of the proper indentation!):
     ```clojure
-    :repositories [["snapshots" "https://oss.sonatype.org/content/repositories/snapshots"]]
+        :repositories [["snapshots" "https://oss.sonatype.org/content/repositories/snapshots"]]
     ```
     For sbt, add this to your `build.sbt`:
     ```
