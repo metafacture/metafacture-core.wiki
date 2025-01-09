@@ -1,7 +1,7 @@
 ![logo](https://github.com/culturegraph/metafacture-core/wiki/img/metafacture_small.png)
 
-The central place for Metafacture Documentation is: https://metafacture.github.io/metafacture-documentation/
-This wiki provides the Metamorph documentation and the developer guidelines.
+> The central place for Metafacture Documentation is: https://metafacture.github.io/metafacture-documentation/
+> This wiki provides the Metamorph documentation and the developer guidelines.
 
 ---
 
