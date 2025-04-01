@@ -1,6 +1,9 @@
 Fix:
 * Indexing of array/repeatable fields: Catmandu starts with 0, Metafacture starts with 1 due to JsonDecoder. (Not sure if this is broader Metafacture/Catmandu level).
 * `set_`: MF alias for add_functions, Catmandu does not create an intermediate structure, MF does.
+* Lookup: Besides the lookup function MF has own mechanisms to set files csv, tsv, ttl or a internal list as lookup maps (`put_filemap` pr `put_map`) Catmandu has two based on specific lookups: (lookup -> file and lookup_in_store -> in store/database)
+* You can define Varibles in MF, in Catmandu it seems you cannot.
+* MF supports Macros, Catmandu seems not to.
 * Additional functions and binds:
   * Metafacture:
     * `add_hash` and `add_array`
