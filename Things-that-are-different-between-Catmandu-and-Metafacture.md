@@ -7,11 +7,48 @@ Fix:
 * Additional functions and binds:
   * Metafacture:
     * `add_hash` and `add_array`
-    * TODO
+    * put_filemap, put_map, put_rdfmap
+    * put_var, put_vars, to_var
+    * call_macro
+    * timestamp
+    * isbn
+    * to_base64
+    * do list_as
+    * do once
+    * do put_macro
+    * if all_contain
+    * none_ variations of conditionals
+    * str_ variations of conditionals
   * Catmandu
+    * assoc / diassoc
+    * compact
     * some binds
     * `iterate` bind
-    * TODO
+    * lookup_in_store
+    * add_to_store
+    * add_to_exporter
+    * export_to_string
+    * import_from_string
+    * search_in_store
+    * import
+    * reject
+    * cmd
+    * perlcode
+    * error
+    * collapse
+    * expand
+    * clone
+    * do benchmark
+    * do hashmap
+    * do identity
+    * do importer
+    * do iterate
+    * do each
+    * do maybe
+    * do timeout
+    * do visitor
+    * do with
+    * all marc and pica fixes
 * `do list(path:"...", "var":"...)` in MF Fix the var needs to be in " in catmandu not
 * substring-function does not define start and end index but start and number of signs.
 * Array-Wildcards: Catmandu: `$last`/`$first` write, MF they do not
