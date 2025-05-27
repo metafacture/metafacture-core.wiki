@@ -1,5 +1,5 @@
-Find the user documentation for Metafacture here:
-https://metafacture.org/metafacture-documentation/
+**Find the user documentation for Metafacture here:<br>**
+**https://metafacture.org/metafacture-documentation/**
 
 ---
 ## Wiki pages
